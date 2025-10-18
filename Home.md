@@ -8,16 +8,14 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 ## Teammitglieder
 
 ## Technologie-Stack
-Programmiersprache: Java
+* Programmiersprache: Java
+* Frameworks: Bootstrap (Frontend)
+* Datenbank: 
+* Deployment: GitHub Actions + GitHub Pages
+* Tests: 
+* Versionskontrolle: Git + GitHub
 
-Frameworks: Bootstrap (Frontend)
+## Gliederung der Übungen
 
-Datenbank: 
-
-Deployment: GitHub Actions + GitHub Pages
-
-Tests: 
-
-Versionskontrolle: Git + GitHub
-
-## CI/CD-Pipeline
+### Übung 1
+### Übung2 
