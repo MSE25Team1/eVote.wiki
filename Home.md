@@ -1,1 +1,12 @@
-Welcome to the eVote wiki!
+# Team 1 – Projekt eVote
+
+## Projektthema
+
+eVote – Online-Abstimmungssystem für Bürgerbefragungen
+Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler Bürgerbefragungen und Abstimmungen über kommunale Themen oder städtische Projekte. Ziel ist es, demokratische Entscheidungsprozesse durch eine moderne, nutzerfreundliche und transparente Online-Lösung zu unterstützen.
+
+## Teammitglieder
+
+## Technologie-Stack
+
+## CI/CD-Pipeline
