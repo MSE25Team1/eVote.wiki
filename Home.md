@@ -8,9 +8,9 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 ## Teammitglieder
 
 ## Technologie-Stack
-Programmiersprache: Python / JavaScript
+Programmiersprache: Java
 
-Frameworks: Java, Bootstrap (Frontend)
+Frameworks: Bootstrap (Frontend)
 
 Datenbank: 
 
