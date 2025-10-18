@@ -32,4 +32,43 @@
 
 ## CD / Deployment-Konzepte
 
+Continuous Delivery ist für eVote eine Voraussetzung für Betriebssicherheit und Vertrauen. Automatisierte Prüfungen, reproduzierbare Artefakte und schnelle, kontrollierte Rollbacks reduzieren das Risiko fehlerhafter Releases und machen den Ablauf nachvollziehbar. Skalierbarkeit für Traffic‑Spitzen ist ein weiterer zentraler Bedarf.
+
+1. Abgeleitete Anforderungen
+    1. Test‑Gates: Unit, Integration und automatisierte Akzeptanztests vor Merge/Promote.
+    2. Environments: Stufenmodell \- `dev` → `staging` → `production` mit konfigurationsgetrennter Verwaltung.
+    3. Deploy‑Strategien: Wähle rolling, blue‑green oder canary je nach Verfügbarkeits‑ und Risikoanforderung; Healthchecks und automatischer Rollback sind Pflicht.
+    4. Artefakte & Registry: Unveränderliche Artefakte (JAR, Container Images) in einer Registry ablegen.
+    5. Datenbank‑Migrationen: Migrationen versioniert und kontrolliert ausführen als pre‑deploy Hook oder separater Job.
+    6. Secrets & Identity: Keine Secrets im Repo; zentrale Secret‑Stores und kurzlebige Credentials nutzen; Identity über Keycloak/BundID o. ähnliches.
+    7. Observability & Audit: Logs, Metriken, Traces und Release‑Audit für jede Deploy‑Aktion.
+
+2. Kompakte Pipeline‑Abfolge
+    1. PR → CI: `mvn package` + Tests; nur grüne Builds werden gemerged.
+    2. Merge → Artefakt: Build → sign/tag → Push in Registry.
+    3. CD → Staging: Automatischer Deploy in `staging` + Smoke/Integrationstests.
+    4. Promote → Production: Manuell oder automatisiert, optional Canary/Blue‑Green mit Monitoring und automatischem Rollback bei Fehlern.
+
+3. Entscheidungskriterien (Kurz)
+    - Verfügbarkeit und unmittelbare Rückrollfähigkeit wichtig → Blue‑Green oder Canary.
+    - Häufige, kleine Änderungen bei hohem Testgrad → Rolling‑Updates.
+    - DB‑Schemata mit Migrationsbedarf → vorhersehbare Release‑Fenster und Backout‑Plan.
+
+### Beispielhafte CI/CD-Pipeline
+
+```mermaid
+flowchart TB
+  A[Developer: Push / PR] --> B[CI: mvn package + Tests]
+  B --> C{Tests OK?}
+  C -- Nein --> D[Fehler melden]
+  C -- Ja --> E[Build Artefakt / Docker Image]
+  E --> F[Push zu Registry]
+  F --> G[CD: Deploy nach Staging]
+  G --> H[Smoke Tests / Healthchecks]
+  H --> I{OK?}
+  I -- Nein --> J[Rollback]
+  I -- Ja --> K[Promote zu Production]
+```
+
+
 ## Branching und Pull Requests in Verbindung mit CI/CD
