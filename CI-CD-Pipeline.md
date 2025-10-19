@@ -50,15 +50,15 @@ Für mehr Informationen kann die [GitHub-Dokumentation](https://docs.github.com/
 
 ## CD / Deployment-Konzepte
 
-Continuous Delivery ist für eVote eine Voraussetzung für Betriebssicherheit und Vertrauen. Automatisierte Prüfungen, reproduzierbare Artefakte und schnelle, kontrollierte Rollbacks reduzieren das Risiko fehlerhafter Releases und machen den Ablauf nachvollziehbar. Skalierbarkeit für Traffic‑Spitzen ist ein weiterer zentraler Bedarf.
+Continuous Delivery ist für eVote eine Voraussetzung für Betriebssicherheit und Vertrauen in gerechte Wahlprozesse. Automatisierte Prüfungen, reproduzierbare Artefakte und schnelle, kontrollierte Rollbacks reduzieren das Risiko fehlerhafter Releases und machen den Ablauf nachvollziehbar. Skalierbarkeit für Traffic‑Spitzen ist ein weiterer zentraler Bedarf im Hinblick auf Wahlperioden.
 
 1. Abgeleitete Anforderungen
     1. Test‑Gates: Unit, Integration und automatisierte Akzeptanztests vor Merge/Promote.
     2. Environments: Stufenmodell \- `dev` → `staging` → `production` mit konfigurationsgetrennter Verwaltung.
-    3. Deploy‑Strategien: Wähle rolling, blue‑green oder canary je nach Verfügbarkeits‑ und Risikoanforderung; Healthchecks und automatischer Rollback sind Pflicht.
-    4. Artefakte & Registry: Unveränderliche Artefakte (JAR, Container Images) in einer Registry ablegen.
+    3. Deploy‑Strategien: Rolling, blue‑green oder canary-Strategien je nach Verfügbarkeits‑ und Risikoanforderung; Healthchecks und automatischer Rollback im Fehlerfall könnten Katastrophen vermeiden.
+    4. Artefakte & Registry: Unveränderliche Artefakte (JAR, Container Images) in einer Registry ablegen, um Reproduzierbarkeit der Softwareversionen sicherzustellen.
     5. Datenbank‑Migrationen: Migrationen versioniert und kontrolliert ausführen als pre‑deploy Hook oder separater Job.
-    6. Secrets & Identity: Keine Secrets im Repo; zentrale Secret‑Stores und kurzlebige Credentials nutzen; Identity über Keycloak/BundID o. ähnliches.
+    6. Secrets & Identity: Keine Secrets im Repo; zentrale Secret‑Stores und kurzlebige Credentials nutzen; Identity, Rechete/und Rollenkonzepte über Keycloak/BundID o. ähnliches.
     7. Observability & Audit: Logs, Metriken, Traces und Release‑Audit für jede Deploy‑Aktion.
 
 2. Kompakte Pipeline‑Abfolge
@@ -67,7 +67,7 @@ Continuous Delivery ist für eVote eine Voraussetzung für Betriebssicherheit un
     3. CD → Staging: Automatischer Deploy in `staging` + Smoke/Integrationstests.
     4. Promote → Production: Manuell oder automatisiert, optional Canary/Blue‑Green mit Monitoring und automatischem Rollback bei Fehlern.
 
-3. Entscheidungskriterien (Kurz)
+3. Entscheidungskriterien
     - Verfügbarkeit und unmittelbare Rückrollfähigkeit wichtig → Blue‑Green oder Canary.
     - Häufige, kleine Änderungen bei hohem Testgrad → Rolling‑Updates.
     - DB‑Schemata mit Migrationsbedarf → vorhersehbare Release‑Fenster und Backout‑Plan.
