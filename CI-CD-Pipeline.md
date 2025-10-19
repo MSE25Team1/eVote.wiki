@@ -89,11 +89,7 @@ Beispielsweise wird geprüft, ob die Methode `greet()` den richtigen Standardtex
 
 ### Automatische Testausführung in der CI/CD-Pipeline
 
-Sobald neuer Code in das Repository gepusht wird, startet **GitHub Actions** automatisch den Befehl:
-
-```yaml
-run: mvn -B -DskipTests=false package
-```
+Sobald neuer Code gepusht wird, führt GitHub Actions automatisch mvn package aus, startet die Tests und bricht den Build ab, falls ein Test fehlschlägt. Nur bei „grünen“ Tests wird der nächste Schritt der Pipeline, das Bauen und Veröffentlichen der Seite, ausgeführt.
 
 ## CD / Deployment-Konzepte
 
