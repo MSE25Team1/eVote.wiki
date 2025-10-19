@@ -29,6 +29,26 @@
 
 ## Einrichtung der CI/CD-Pipeline
 
+Für das Einrichten der CI/CD-Pipeline gibt es zwei Möglichkeiten:
+
+* Manuell: Erstellung einer `.yml-Datei` mit definierten Schritten und Parametern.
+* Automatisch: Nutzung von GitHub-Vorlagen (Presets) für Standart-Workflows.
+
+Diese vordefinierten Workflow-Vorlagen können direkt genutzt oder angepasst werden. Basierend auf dem Code im Repository schlägt GitHub passende Presets vor (z.B. für Node.js Projekte). Diese Vorlagen erleichtern den Einstieg und decken verschiedene Bereiche ab.
+Beispielsweise:
+
+* CI bzw. Erstellen und Testen von Pull Requests
+* Bereitstellung von Releases
+* Automatisierungen (Labeln neuer Issues)
+* Code-Überprüfungen
+* CD bzw. Page-Deployment (GitHub Pages)
+
+Workflows werden in YAML-Datein im Ordner `.github/workflows` definiert. Sie können automatisch durch Ereignisse, manuell oder zeitgesteuert ausgelöst werden. GitHub Actions dient dabei als Plattform für CI/CD, um Build-, Test- und Deployment-Prozesse zu automatisieren.
+
+Für mehr Informationen kann die [GitHub-Dokumentation](https://docs.github.com/de/actions/get-started/quickstart) verwendet werden.
+
+## Testing in CI/CD
+
 In modernen **CI/CD-Prozessen** sind automatisierte Tests ein zentraler Bestandteil der Build-Pipeline. Sie stellen sicher, dass neuer Code nur dann integriert und bereitgestellt wird, wenn alle definierten Tests erfolgreich durchlaufen wurden. Dadurch wird die Codequalität gesichert und Fehler werden frühzeitig erkannt.
 
 In unserem Java-Projekt wird das Testen über **Maven** automatisiert. Maven ist ein Build-Management- und Projektautomatisierungstool, das Abhängigkeiten verwaltet, den Quellcode kompiliert, Tests ausführt und lauffähige Artefakte (z. B. `.jar`-Dateien) erzeugt.
@@ -38,6 +58,7 @@ Der entsprechende CI/CD-Workflow (`test-and-publish.yml`) enthält den zentralen
 ```yaml
 - name: Run tests and build
   run: mvn -B -DskipTests=false package
+```
 
 ### Parametererklärung
 
@@ -72,28 +93,7 @@ Sobald neuer Code in das Repository gepusht wird, startet **GitHub Actions** aut
 
 ```yaml
 run: mvn -B -DskipTests=false package
-
-
-
-Für das Einrichten der CI/CD-Pipeline gibt es zwei Möglichkeiten:
-
-* Manuell: Erstellung einer `.yml-Datei` mit definierten Schritten und Parametern.
-* Automatisch: Nutzung von GitHub-Vorlagen (Presets) für Standart-Workflows.
-
-Diese vordefinierten Workflow-Vorlagen können direkt genutzt oder angepasst werden. Basierend auf dem Code im Repository schlägt GitHub passende Presets vor (z.B. für Node.js Projekte). Diese Vorlagen erleichtern den Einstieg und decken verschiedene Bereiche ab.
-Beispielsweise:
-
-* CI bzw. Erstellen und Testen von Pull Requests
-* Bereitstellung von Releases
-* Automatisierungen (Labeln neuer Issues)
-* Code-Überprüfungen
-* CD bzw. Page-Deployment (GitHub Pages)
-
-Workflows werden in YAML-Datein im Ordner `.github/workflows` definiert. Sie können automatisch durch Ereignisse, manuell oder zeitgesteuert ausgelöst werden. GitHub Actions dient dabei als Plattform für CI/CD, um Build-, Test- und Deployment-Prozesse zu automatisieren.
-
-Für mehr Informationen kann die [GitHub-Dokumentation](https://docs.github.com/de/actions/get-started/quickstart) verwendet werden.
-
-## Integration von Testing in CI/CD
+```
 
 ## CD / Deployment-Konzepte
 
