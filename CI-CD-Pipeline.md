@@ -28,6 +28,24 @@
 
 ## Einrichtung der CI/CD-Pipeline
 
+Für das Einrichten der CI/CD-Pipeline gibt es zwei Möglichkeiten:
+
+* Manuell: Erstellung einer `.yml-Datei` mit definierten Schritten und Parametern.
+* Automatisch: Nutzung von GitHub-Vorlagen (Presets) für Standart-Workflows.
+
+Diese vordefinierten Workflow-Vorlagen können direkt genutzt oder angepasst werden. Basierend auf dem Code im Repository schlägt GitHub passende Presets vor (z.B. für Node.js Projekte). Diese Vorlagen erleichtern den Einstieg und decken verschiedene Bereiche ab.
+Beispielsweise:
+
+* CI bzw. Erstellen und Testen von Pull Requests
+* Bereitstellung von Releases
+* Automatisierungen (Labeln neuer Issues)
+* Code-Überprüfungen
+* CD bzw. Page-Deployment (GitHub Pages)
+
+Workflows werden in YAML-Datein im Ordner `.github/workflows` definiert. Sie können automatisch durch Ereignisse, manuell oder zeitgesteuert ausgelöst werden. GitHub Actions dient dabei als Plattform für CI/CD, um Build-, Test- und Deployment-Prozesse zu automatisieren.
+
+Für mehr Informationen kann die [GitHub-Dokumentation](https://docs.github.com/de/actions/get-started/quickstart) verwendet werden.
+
 ## CI / Testing
 
 ## CD / Deployment-Konzepte
