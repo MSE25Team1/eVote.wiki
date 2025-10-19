@@ -51,9 +51,9 @@ Für mehr Informationen kann die [GitHub-Dokumentation](https://docs.github.com/
 
 In modernen **CI/CD-Prozessen** sind automatisierte Tests ein zentraler Bestandteil der Build-Pipeline. Sie stellen sicher, dass neuer Code nur dann integriert und bereitgestellt wird, wenn alle definierten Tests erfolgreich durchlaufen wurden. Dadurch wird die Codequalität gesichert und Fehler werden frühzeitig erkannt.
 
-In unserem Java-Projekt wird das Testen über **Maven** automatisiert. Maven ist ein Build-Management- und Projektautomatisierungstool, das Abhängigkeiten verwaltet, den Quellcode kompiliert, Tests ausführt und lauffähige Artefakte (z. B. `.jar`-Dateien) erzeugt.
+In unserem Projekt wird das Testen über Maven ausgeführt, das in der **`pom.xml`** konfiguriert ist. Maven ist ein Build-Management- und Projektautomatisierungstool, das Abhängigkeiten verwaltet, den Quellcode kompiliert, Tests ausführt und lauffähige Artefakte (z. B. `.jar`-Dateien) erzeugt.
 
-Der entsprechende CI/CD-Workflow (`test-and-publish.yml`) enthält den zentralen Befehl:
+User CI/CD-Workflow (`test-and-publish.yml`) enthält den zentralen Befehl:
 
 ```yaml
 - name: Run tests and build
