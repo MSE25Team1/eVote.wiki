@@ -26,7 +26,6 @@
 * Früherkennung von Fehlern: Probleme werden identifiziert, bevor sie in die Live-Version gelangen.
 * Zeitersparnis: Weniger manuelle Prüfungen, mehr Fokus auf neue Features.
 
----
 
 ## Einrichtung der CI/CD-Pipeline
 
