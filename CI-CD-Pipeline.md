@@ -5,12 +5,12 @@
 ### Was ist CI/CD – in 2 Sätzen
 
 * Continuous Integration (CI): Jede Codeänderung wird automatisch geprüft – Build, Tests, Qualitätssicherung.
-* Continuous Deployment (CD): Änderungen, die Tests bestehen, werden automatisch (oder halbautomatisch) auf einen Zielserver oder Cloud-Dienst ausgeliefert.
+* Continuous Delivery (CD): Änderungen, die Tests bestehen, werden automatisch (oder halbautomatisch) auf einen Zielserver oder Cloud-Dienst ausgeliefert.
 
 ### CI und CD – Grundlagen
 
 * CI (Continuous Integration): Codeänderungen werden regelmäßig (mehrmals täglich) in das zentrale Repository integriert und automatisch getestet.
-* CD (Continuous Deployment/Delivery): Der geprüfte Code wird automatisch auf Test- oder Produktionsserver bereitgestellt.
+* CD (Continuous Delivery): Der geprüfte Code wird automatisch auf Test- oder Produktionsserver bereitgestellt.
 
 ### Vorteile für eVote
 
@@ -105,7 +105,7 @@ Sobald neuer Code gepusht wird, führt GitHub Actions automatisch mvn package au
 
 ## CD / Deployment-Konzepte
 
-Continuous Deployment (CD) automatisiert den Prozess der Bereitstellung von Softwareänderungen in einer Produktionsumgebung. Es stellt sicher, dass nur getestete und geprüfte Änderungen live geschaltet werden, wodurch die Qualität und Stabilität der Anwendung gewährleistet wird. Als Beispiel haben wir vorerst eine Pipeline implementiert, die nach erfolgreichem Build und Test automatisch eine statische Website auf GitHub Pages veröffentlicht. Später könnte hier auch die dann weiterentwickelte eVote-Anwendung deployed werden.
+Continuous Delivery (CD) automatisiert den Prozess der Bereitstellung von Softwareänderungen in einer Produktionsumgebung. Es stellt sicher, dass nur getestete und geprüfte Änderungen live geschaltet werden, wodurch die Qualität und Stabilität der Anwendung gewährleistet wird. Als Beispiel haben wir vorerst eine Pipeline implementiert, die nach erfolgreichem Build und Test automatisch eine statische Website auf GitHub Pages veröffentlicht. Später könnte hier auch die dann weiterentwickelte eVote-Anwendung deployed werden.
 
 ### Vorübergehende Implementierung: Deployment auf GitHub Pages
 
