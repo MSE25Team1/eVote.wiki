@@ -13,7 +13,7 @@ Die wesentlichen Events:
 * Abstimmungsergebnis berechnet: Abstimmungsergebnis wird berechnet zu einem Zeitpunkt X.
 * Abstimmungsergebnis publiziert: Ergebnis wird nach Ablauf des Zeitraums veröffentlicht.
 
-## 2. Domänenmodell erstellen
+## 2. Domänenmodell / Bounded Context erstellen
 
 **Kern-Entitäten:**
 * Bürger (id: String, name: String, adresse: String, teilgenommeneAbstimmungen: String, verifizierung: bool)
@@ -22,21 +22,12 @@ Die wesentlichen Events:
 * Stimme (id: String, bürger: fk, abstimmung: fk, string gewählte option)
 * Abstimmungsergebnis (pollId: String, ergebnisId: String, gesamtStimmen: number, gültigeStimmen: number, ungültigeStimmen: number ect.)
 
+Der Admin ist kein Teil der unten aufgeführten Bounded-Kontext. Der Admin bildet einen eigenen Kontext.
+
 ### Klassendiagramm nach DDD:
 ![eVote-Klassendiagramm-Page-2](https://github.com/user-attachments/assets/2c583649-10bd-45ff-b1c3-69df59f2e455)
 
-## 3. Bounded-Kontexts:
-    
-Der Admin ist kein Teil der unten aufgeführten Bounded-Kontext. Der Admin bildet einen eigenen Kontext.
-
-// Bounded-Kontext Diagramm einfügen
-    
-Bürgerverwaltung (Bürger) -- wird frei geschaltet -->
-Pollmanagement (Abstimmung) -- erhält -->
-Voting-Kontext (Stimme) -- führt zu -->
-Wahlergebnis (Abstimmungsergebnis)
-
-**Bounded Contexts identifizieren:**
+## 3. Bounded-Context identifizieren::
 
 Die Domäne des eVotes lässt sich in mehrere Bounded Contexts unterteilen:
 
