@@ -1,3 +1,256 @@
+
+Sehr gerne!
+Hier findest du vollständige Testklassen für NameTest und AdresseTest mit direkter Anwendung der Regex-Validierung in den zugehörigen Value-Objects.
+Die Tests prüfen die Validierung durch die Konstruktoren von Name und Adresse.
+Die Value-Objects sind so gestaltet, dass sie die Regex direkt im Konstruktor verwenden.
+
+1. Name.java (Value Object)
+package com.mse.eVote.buergerVerwaltung.domain.valueobjects;
+
+import java.util.Objects;
+
+public class Name {
+    private final String vorname;
+    private final String nachname;
+
+    public Name(String vorname, String nachname) {
+        if (vorname == null || nachname == null)
+            throw new IllegalArgumentException("Vorname und Nachname dürfen nicht null sein.");
+        if (vorname.trim().isEmpty() || nachname.trim().isEmpty())
+            throw new IllegalArgumentException("Vorname und Nachname dürfen nicht leer sein.");
+
+        String regex = "^[A-ZÄÖÜ][a-zA-ZäöüßÄÖÜ\\- ]*$";
+        if (!vorname.matches(regex))
+            throw new IllegalArgumentException("Ungültiger Vorname: " + vorname);
+        if (!nachname.matches(regex))
+            throw new IllegalArgumentException("Ungültiger Nachname: " + nachname);
+
+        this.vorname = vorname.trim();
+        this.nachname = nachname.trim();
+    }
+
+    public String getVorname() { return vorname; }
+    public String getNachname() { return nachname; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Name)) return false;
+        Name name = (Name) o;
+        return vorname.equals(name.vorname) && nachname.equals(name.nachname);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(vorname, nachname);
+    }
+
+    @Override
+    public String toString() {
+        return vorname + " " + nachname;
+    }
+}
+2. NameTest.java
+package com.mse.eVote.buergerVerwaltung.domain.valueobjects;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class NameTest {
+
+    // Happy-Path
+    @Test
+    void validName_shouldCreateNameObject() {
+        assertDoesNotThrow(() -> new Name("Max", "Mustermann"));
+    }
+
+    @Test
+    void validNameWithUmlaut_shouldCreateNameObject() {
+        assertDoesNotThrow(() -> new Name("Jürgen", "Müller"));
+    }
+
+    @Test
+    void validHyphenatedName_shouldCreateNameObject() {
+        assertDoesNotThrow(() -> new Name("Anna-Lena", "Schmidt"));
+    }
+
+    // Edge-Cases
+    @Test
+    void minimalLengthNames_shouldCreateNameObject() {
+        assertDoesNotThrow(() -> new Name("A", "B"));
+    }
+
+    // Negative Tests
+    @Test
+    void nullFirstName_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Name(null, "Mustermann"));
+    }
+
+    @Test
+    void emptyLastName_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Name("Max", ""));
+    }
+
+    @Test
+    void nameWithDigits_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Name("Max1", "Mustermann"));
+    }
+
+    @Test
+    void nameWithSpecialCharacters_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Name("Max", "Muster@mann"));
+    }
+
+    @Test
+    void nameWithLowercaseStart_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Name("max", "Mustermann"));
+    }
+}
+3. Adresse.java (Value Object)
+package com.mse.eVote.buergerVerwaltung.domain.valueobjects;
+
+import java.util.Objects;
+
+public class Adresse {
+    private final String strasse;
+    private final String hausnummer;
+    private final String adresszusatz;
+    private final String plz;
+    private final String stadt;
+
+    public Adresse(String strasse, String hausnummer, String adresszusatz, String plz, String stadt) {
+        if (strasse == null || strasse.trim().isEmpty())
+            throw new IllegalArgumentException("Straße darf nicht leer sein.");
+        if (hausnummer == null || hausnummer.trim().isEmpty())
+            throw new IllegalArgumentException("Hausnummer darf nicht leer sein.");
+        if (plz == null || !plz.matches("^[0-9]{5}$"))
+            throw new IllegalArgumentException("PLZ muss genau 5 Ziffern enthalten.");
+        if (stadt == null || stadt.trim().isEmpty())
+            throw new IllegalArgumentException("Stadt darf nicht leer sein.");
+
+        String strasseRegex = "^[A-Za-zÄÖÜäöüß0-9\\-\\. ]+$";
+        String hausnummerRegex = "^[0-9]+[a-zA-Z]?$";
+        String stadtRegex = "^[A-Za-zÄÖÜäöüß\\- ]+$";
+
+        if (!strasse.matches(strasseRegex))
+            throw new IllegalArgumentException("Ungültige Straße: " + strasse);
+        if (!hausnummer.matches(hausnummerRegex))
+            throw new IllegalArgumentException("Ungültige Hausnummer: " + hausnummer);
+        if (!stadt.matches(stadtRegex))
+            throw new IllegalArgumentException("Ungültige Stadt: " + stadt);
+
+        this.strasse = strasse.trim();
+        this.hausnummer = hausnummer.trim();
+        this.adresszusatz = (adresszusatz == null) ? "" : adresszusatz.trim();
+        this.plz = plz;
+        this.stadt = stadt.trim();
+    }
+
+    public String getStrasse() { return strasse; }
+    public String getHausnummer() { return hausnummer; }
+    public String getAdresszusatz() { return adresszusatz; }
+    public String getPlz() { return plz; }
+    public String getStadt() { return stadt; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Adresse)) return false;
+        Adresse adresse = (Adresse) o;
+        return strasse.equals(adresse.strasse) &&
+               hausnummer.equals(adresse.hausnummer) &&
+               adresszusatz.equals(adresse.adresszusatz) &&
+               plz.equals(adresse.plz) &&
+               stadt.equals(adresse.stadt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(strasse, hausnummer, adresszusatz, plz, stadt);
+    }
+
+    @Override
+    public String toString() {
+        return strasse + " " + hausnummer + (adresszusatz.isEmpty() ? "" : ", " + adresszusatz) + ", " + plz + " " + stadt;
+    }
+}
+4. AdresseTest.java
+package com.mse.eVote.buergerVerwaltung.domain.valueobjects;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class AdresseTest {
+
+    // Happy-Path
+    @Test
+    void validAdresse_shouldCreateAdresseObject() {
+        assertDoesNotThrow(() -> new Adresse("Musterstraße", "12a", "EG rechts", "12345", "Musterstadt"));
+    }
+
+    // Edge-Cases
+    @Test
+    void minimalValidFields_shouldCreateAdresseObject() {
+        assertDoesNotThrow(() -> new Adresse("A", "1", "", "00001", "B"));
+    }
+
+    @Test
+    void addressWithLongFields_shouldCreateAdresseObject() {
+        assertDoesNotThrow(() -> new Adresse("SehrLangeStraßenbezeichnungMitSonderzeichen", "999", "Penthouse, 3. OG", "99999", "Großstadt"));
+    }
+
+    // Negative Tests
+    @Test
+    void nullStreet_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse(null, "1", "", "12345", "Stadt"));
+    }
+
+    @Test
+    void emptyHouseNumber_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse("Straße", "", "", "12345", "Stadt"));
+    }
+
+    @Test
+    void invalidPLZ_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse("Straße", "1", "", "12", "Stadt"));
+    }
+
+    @Test
+    void nullCity_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse("Straße", "1", "", "12345", null));
+    }
+
+    @Test
+    void emptyFields_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse("", "", "", "", ""));
+    }
+
+    @Test
+    void invalidStreetCharacters_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse("Straße!", "1", "", "12345", "Stadt"));
+    }
+
+    @Test
+    void invalidHouseNumberCharacters_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse("Straße", "1/2", "", "12345", "Stadt"));
+    }
+
+    @Test
+    void invalidCityCharacters_shouldThrowException() {
+        assertThrows(IllegalArgumentException.class, () -> new Adresse("Straße", "1", "", "12345", "Stadt!"));
+    }
+}
+Hinweis:
+
+Die Regex wird direkt im Konstruktor der Value-Objects angewendet.
+Die Tests prüfen sowohl gültige als auch ungültige Eingaben.
+
+
+
+
+
+
+_______________________________________________________________________________________
 # Advanced Java, Test-Driven Design (TDD) und LLM-gestütztes Entwickeln
 Sehr gerne! Hier findest du vollständige Testklassen für die Value-Objects Adresse und Name sowie für die Entität Buerger.
 Jede Testklasse enthält Happy-Path-, Edge-Case- und Negative-Tests.
