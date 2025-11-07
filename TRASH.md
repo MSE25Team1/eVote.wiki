@@ -1,4 +1,190 @@
+Natürlich! Hier findest du die einfachen, passenden Value Objects und die Model-Klasse für deine Tests.
+Die Klassen sind so gestaltet, dass sie exakt zu deinen Testfällen passen und die Validierung im Konstruktor vornehmen.
 
+1. Name.java
+package com.mse.eVote.buergerVerwaltung.domain.valueobjects;
+
+import java.util.Objects;
+
+public class Name {
+    private final String vorname;
+    private final String nachname;
+
+    public Name(String vorname, String nachname) {
+        if (vorname == null || vorname.trim().isEmpty())
+            throw new IllegalArgumentException("Vorname darf nicht null oder leer sein.");
+        if (nachname == null || nachname.trim().isEmpty())
+            throw new IllegalArgumentException("Nachname darf nicht null oder leer sein.");
+
+        String regex = "^[A-ZÄÖÜ][a-zA-ZäöüßÄÖÜ\\-]*$";
+        if (!vorname.matches(regex))
+            throw new IllegalArgumentException("Ungültiger Vorname: " + vorname);
+        if (!nachname.matches(regex))
+            throw new IllegalArgumentException("Ungültiger Nachname: " + nachname);
+
+        this.vorname = vorname;
+        this.nachname = nachname;
+    }
+
+    public String getVorname() { return vorname; }
+    public String getNachname() { return nachname; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Name)) return false;
+        Name name = (Name) o;
+        return vorname.equals(name.vorname) && nachname.equals(name.nachname);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(vorname, nachname);
+    }
+
+    @Override
+    public String toString() {
+        return vorname + " " + nachname;
+    }
+}
+2. Adresse.java
+package com.mse.eVote.buergerVerwaltung.domain.valueobjects;
+
+import java.util.Objects;
+
+public class Adresse {
+    private final String strasse;
+    private final String hausnummer;
+    private final String adresszusatz;
+    private final String plz;
+    private final String stadt;
+
+    public Adresse(String strasse, String hausnummer, String adresszusatz, String plz, String stadt) {
+        if (strasse == null || strasse.trim().isEmpty())
+            throw new IllegalArgumentException("Straße darf nicht null oder leer sein.");
+        if (hausnummer == null || hausnummer.trim().isEmpty())
+            throw new IllegalArgumentException("Hausnummer darf nicht null oder leer sein.");
+        if (plz == null || !plz.matches("^[0-9]{5}$"))
+            throw new IllegalArgumentException("PLZ muss genau 5 Ziffern enthalten.");
+        if (stadt == null || stadt.trim().isEmpty())
+            throw new IllegalArgumentException("Stadt darf nicht null oder leer sein.");
+
+        String strasseRegex = "^[A-Za-zÄÖÜäöüß0-9\\-\\. ]+$";
+        String hausnummerRegex = "^[0-9]+[a-zA-Z]?$";
+        String stadtRegex = "^[A-Za-zÄÖÜäöüß\\- ]+$";
+
+        if (!strasse.matches(strasseRegex))
+            throw new IllegalArgumentException("Ungültige Straße: " + strasse);
+        if (!hausnummer.matches(hausnummerRegex))
+            throw new IllegalArgumentException("Ungültige Hausnummer: " + hausnummer);
+        if (!stadt.matches(stadtRegex))
+            throw new IllegalArgumentException("Ungültige Stadt: " + stadt);
+
+        this.strasse = strasse;
+        this.hausnummer = hausnummer;
+        this.adresszusatz = adresszusatz == null ? "" : adresszusatz;
+        this.plz = plz;
+        this.stadt = stadt;
+    }
+
+    public String getStrasse() { return strasse; }
+    public String getHausnummer() { return hausnummer; }
+    public String getAdresszusatz() { return adresszusatz; }
+    public String getPlz() { return plz; }
+    public String getStadt() { return stadt; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Adresse)) return false;
+        Adresse adresse = (Adresse) o;
+        return strasse.equals(adresse.strasse) &&
+               hausnummer.equals(adresse.hausnummer) &&
+               adresszusatz.equals(adresse.adresszusatz) &&
+               plz.equals(adresse.plz) &&
+               stadt.equals(adresse.stadt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(strasse, hausnummer, adresszusatz, plz, stadt);
+    }
+
+    @Override
+    public String toString() {
+        return strasse + " " + hausnummer + (adresszusatz.isEmpty() ? "" : ", " + adresszusatz) + ", " + plz + " " + stadt;
+    }
+}
+3. Buerger.java
+package com.mse.eVote.buergerVerwaltung.domain.model;
+
+import com.mse.eVote.buergerVerwaltung.domain.valueobjects.Adresse;
+import com.mse.eVote.buergerVerwaltung.domain.valueobjects.Name;
+
+import java.time.LocalDate;
+import java.util.Objects;
+
+public class Buerger {
+    private final Name name;
+    private final Adresse adresse;
+    private final String email;
+    private final LocalDate geburtsdatum;
+    private final boolean isValidated;
+    private final boolean teilgenommeneAbstimmung;
+
+    public Buerger(Name name, Adresse adresse, String email, LocalDate geburtsdatum, boolean isValidated, boolean teilgenommeneAbstimmung) {
+        if (name == null)
+            throw new IllegalArgumentException("Name darf nicht null sein.");
+        if (adresse == null)
+            throw new IllegalArgumentException("Adresse darf nicht null sein.");
+        if (email == null || !email.matches("^[\\w\\.-]+@[\\w\\.-]+\\.[a-zA-Z]{2,}$"))
+            throw new IllegalArgumentException("Ungültige E-Mail-Adresse: " + email);
+        if (geburtsdatum == null)
+            throw new IllegalArgumentException("Geburtsdatum darf nicht null sein.");
+
+        this.name = name;
+        this.adresse = adresse;
+        this.email = email;
+        this.geburtsdatum = geburtsdatum;
+        this.isValidated = isValidated;
+        this.teilgenommeneAbstimmung = teilgenommeneAbstimmung;
+    }
+
+    public Name getName() { return name; }
+    public Adresse getAdresse() { return adresse; }
+    public String getEmail() { return email; }
+    public LocalDate getGeburtsdatum() { return geburtsdatum; }
+    public boolean isValidated() { return isValidated; }
+    public boolean hasTeilgenommeneAbstimmung() { return teilgenommeneAbstimmung; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Buerger)) return false;
+        Buerger buerger = (Buerger) o;
+        return isValidated == buerger.isValidated &&
+               teilgenommeneAbstimmung == buerger.teilgenommeneAbstimmung &&
+               name.equals(buerger.name) &&
+               adresse.equals(buerger.adresse) &&
+               email.equals(buerger.email) &&
+               geburtsdatum.equals(buerger.geburtsdatum);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, adresse, email, geburtsdatum, isValidated, teilgenommeneAbstimmung);
+    }
+}
+Erklärung:
+
+Validierung findet immer im Konstruktor statt. Bei ungültigen Werten wird eine IllegalArgumentException geworfen.
+Regex werden nur für Felder verwendet, wo sie sinnvoll sind (Name, Adresse, E-Mail, PLZ).
+Getter ermöglichen Zugriff auf die Felder, Setter gibt es nicht (Immutability).
+Die Klassen sind so einfach wie möglich gehalten und passen exakt zu deinen Testfällen.
+
+
+
+_____________________________________________________________________________________________________________
 Sehr gerne!
 Hier findest du vollständige Testklassen für NameTest und AdresseTest mit direkter Anwendung der Regex-Validierung in den zugehörigen Value-Objects.
 Die Tests prüfen die Validierung durch die Konstruktoren von Name und Adresse.
