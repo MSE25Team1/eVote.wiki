@@ -36,7 +36,7 @@
 
 **Erweiterte Ansätze (Zukunft):**
 
-**3. Zero-Knowledge Proofs (ZKP)** ⭐ *Von LLM empfohlen für Post-MVP*
+**3. Zero-Knowledge Proofs (ZKP)** *Von LLM empfohlen für Post-MVP*
 - **Konzept:** Voter beweist "ich bin berechtigt & habe noch nicht abgestimmt" *ohne* Identität offenzulegen
   - Prover: "Ich kenne einen Private-Key der zu diesem Voter passt, UND dieser Voter hat nicht für Poll#42 abgestimmt"
   - Verifier: Bestätigt den Beweis, ohne Private-Key oder Voter-ID zu lernen
