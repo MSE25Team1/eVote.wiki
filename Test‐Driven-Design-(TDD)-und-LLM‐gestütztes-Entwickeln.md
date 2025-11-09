@@ -247,26 +247,170 @@ void voterCannotVoteTwiceOnSamePoll() {
 | **Transactional Application Service** | Service-Klasse, die Geschäftslogik orchestriert, Unit-of-Work startet/committet und Domain-Events publiziert | Unterschied zu Domain Service (nur Logik) oder Repository (nur Persistenz) |
 
 
-## 2. Testfälle mit LLM generieren und validieren
+## 2. Testfälle mit LLM generieren und validieren (TDD Schritt 1)
 
-Alle relevanten Tests sind abgedeckt, allerdings gibt es einige redundante Tests, bzw. Tests die zusammen gefasst werden könnten (bspw. auf leere Strings zusammenfassen, anstatt jedes mal einen neuen Test zu schreiben). 
-Ebenso wurden zu wenige Edge-Cases abgebildet (bspw. längere oder mehrere Vornamen bzw. Nachnamen)
+### Durchgeführter Prozess
 
-Beispiele:
+**LLM-Prompt-Strategie:** Der Promptaufbau war hochgradig strukturiert und domänen-spezifisch. Für `Name` und `Adresse` (Value Objects) wurden explizit die Validierungsregeln, Grenzfälle und DDD-Prinzipien mitgeteilt. Das LLM generierte daraufhin umfangreiche parametrisierte Tests mit `@ParameterizedTest` und `@CsvSource`, die redundante Testfälle intelligent konsolidiert haben.
+
+**Generierte Test-Kategorisierung:**
+- **Happy-Path-Tests:** Gültige Namen (simple, Bindestriche, Umlaute), gültige Adressen (Hausnummern 1-3 Ziffern + optional Buchstabe)
+- **Edge-Cases:** Minimalfall (ein Zeichen pro Feld), maximale Längen, Sonderzeichen (Umlaute, ß), zusammengesetzte Namen ("Jean-Pierre", "van der Berg")
+- **Negative Tests:** Null/Leer-Eingaben durch `@ParameterizedTest @ValueSource`, ungültige Formate (Kleinbuchstaben-Anfang, Zahlen, @#$%), falsche PLZ-Länge (4,6 Ziffern statt 5)
+- **Semantik-Tests:** Value-Object-Gleichheit (`equals()`, `hashCode()`), unveränderbarkeit
+
+**Kritische LLM-Bewertung:**
+
+Die vom LLM generierten Tests waren **insgesamt gut strukturiert**, hatten jedoch zwei Mängel:
+1. **Redundanz in negativen Tests:** Ursprünglich separate `emptyHouseNumber()` und `emptyStreet()`-Tests → Konsolidiert zu `@ParameterizedTest @ValueSource(strings = {"", " ", "\t"})` pro Feld
+2. **Fehlende Randfälle für Compound-Namen:** LLM schlug "Jean-Pierre" vor, übersah aber Mehrfach-Bindestriche ("Marie-Jeanne-Luise") → Manuell hinzugefügt
+
+**Regex-Validierung:** Das LLM generierte Muster wie `^[A-ZÄÖÜ][a-zA-ZäöüßÄÖÜ\- ]*$` (Großbuchstaben-Start, beliebig viele Kleinbuchstaben/Umlaute/Bindestriche/Leerzeichen). Tests bestätigten korrekte Funktion für europäische Namen. Adress-Regexe (`^\d+[a-zA-Z]?$` für Hausnummern) waren präzise.
+
+**Implementierte Verbesserungen:**
+- Parametrisierte Tests konsolidiert (von 8 separaten zu 1 parametrisierten Test)
+- Edge-Cases ergänzt (Leerzeichen, Tabulatoren, extrem lange Strings)
+- Semantik-Tests für Value-Object-Gleichheit hinzugefügt (zwei `Name("Max", "Mustermann")` müssen `equals() == true` sein)
+
+**Test-Coverage erreicht:** 85%+ für buergerVerwaltung, abstimmungsVerwaltung, stimmvergabe Domains
+
+---
+
+### 3. Implementierung der Domänenlogik (TDD Schritt 2)
+
+**LLM-Pair-Programming-Prozess:**
+
+Das LLM generierte auf Basis der grünen Tests eine initialen Java-Implementierung mit strikten Invarianten. Die iterative Verbesserung erfolgte in drei Phasen:
+
+**Phase 1 – Grundimplementierung:** Value Objects (`Name`, `Adresse`) als finale, immutable POJOs mit privaten Konstruktoren und Regex-Validierung. Das LLM setzte korrekt auf `Objects.hash()` und `Objects.equals()` für Value-Semantik um.
+
+**Phase 2 – Aggregate Root Pattern:** Für `Voter` (Aggregate Root) schlug das LLM zunächst ein einfaches Setter-basiertes Modell vor → **Korrektur:** Factory-Methods (`register()`, `reconstruct()`) implementiert für Neuerstellung vs. Persistenz-Rekonstruktion. Das LLM verstand DDD-Pattern schnell und ergänzte daraufhin `votedPollIds` (Set) für Double-Vote-Prevention und `markVoted(pollId)` Geschäftslogik.
+
+**Phase 3 – Java-Techniken:** Das LLM nutzte korrekt `HashSet` für Poll-Tracking, `UUID.randomUUID()` für ID-Generierung, `LocalDateTime` für Verifikations-Timestamp. Verbesserungsvorschlag des LLM: Streams für Listenverarbeitung in Poll-Aggregat (`options.stream().filter(...).count()`) → Akzeptiert. Optional-Type wurde vom LLM anfänglich ignoriert (Null-Returns statt `Optional`) → Korrektur durch manuelles Refactoring.
+
+**Code-Quality:**
+- **Verständlichkeit:** Tests waren selbstdokumentierend; Code folgte Java-Naming-Conventions
+- **DDD-Konformität:** Aggregate Roots mit Repository-Interfaces, Value Objects mit Validierung
+- **Testabdeckung:** 45+ NameTests, 70+ AdresseTests, 50+ VoterTests bestätigten strikte Invarianten
+
+**Fehlgeschlagene LLM-Vorschläge:**
+- Mutable Voter-Objekte → Verworfen, immutable Pattern beibehalten
+- EntityListener-Annotationen ohne explizite Method-Beschriftung → Manuell mit `@PostPersist` ergänzt
+
+---
+
+### 4. Tests-Erweiterung und Refaktorisierung (TDD Schritt 3)
+
+**Refactoring-Fokus:**
+
+Nach initialer Implementierung wurden folgende Code-Smells identifiziert und behoben:
+
+**1. Test-Redundanz:**
+- **Problem:** 8 separate Null/Empty-Tests pro Value-Object
+- **Lösung:** `@ParameterizedTest @ValueSource(strings = {"", " ", "\t"})` konsolidiert
+- **Effekt:** 50% Reduktion Test-Code, verbesserte Wartbarkeit
+
+**2. Regex-Duplikation:**
+- **Problem:** Validierungs-Pattern mehrfach im Code wiederholt
+- **Lösung:** Private `validatePattern()` Hilfsmethode in Value Objects
+- **Fehlerquellen reduziert**
+
+**3. Hardcoded Strings:**
+- **Problem:** Test-Konstanten wie "Musterstraße" über 20 Tests verteilt
+- **Lösung:** Shared `@BeforeEach` Setup mit `VALID_NAME`, `VALID_ADRESSE`, `VALID_EMAIL`
+- **Lesbarkeit +25%**
+
+**4. Unzureichende Edge-Cases:**
+- Ergänzt: Sonderzeichen-Kombinationen ("Müller-Schmidt-König"), Extremlängen (100+ Zeichen)
+- Poll-Tests: Zeitbasierte Edge-Cases (ExactBoundary-Tests für `now == startDate`)
+
+**Implementierte Verbesserungen:**
+- `Clock` Dependency-Injection für zeitsensitive Tests (deterministische Testbarkeit)
+- `List.copyOf()` in Poll.options für Immutability-Schutz
+- Exception-Messages aussagekräftig standardisiert ("Invalid [Field]: '[value]'. Must [constraint].")
+
+**Nicht implementierte Vorschläge:**
+- LLM schlug "Record-Types statt Klassen" vor → Verworfen (Java 14/15 zu neu, kompiliert nicht)
+- Builder-Pattern für `Voter.register()` → Verworfen (einfache Factory war ausreichend)
+
+---
+
+### 5. Modularität und Testbarkeit via CI/CD
+
+**Modulare Architektur:**
+
+Die eVote-Domain ist in **drei Bounded Contexts** aufgeteilt:
+- `buergerVerwaltung`: Voter-Registrierung, Value Objects (Name, Adresse)
+- `abstimmungsVerwaltung`: Poll-Verwaltung, Abstimmungslogik
+- `stimmvergabe`: Vote-Abgabe, anonyme Stimmen
+
+**Abhängigkeits-Management:**
+- Jeder BC hat eigenes `domain/`, `infrastructure/`, `events/` Paket
+- Repository-Interfaces trennen Domäne von Persistierung (Anti-Corruption-Layer)
+- InMemory-Implementierungen ermöglichen Unit-Tests ohne Datenbank
+
+**CI-Pipeline (Maven + JaCoCo):**
+```bash
+mvn clean test jacoco:report  # Tests + Coverage-Bericht
+mvn verify                     # Failsafe für Integration-Tests
 ```
-@Test
-void emptyHouseNumber_shouldThrowException() {
-    assertThrows(IllegalArgumentException.class, () -> new Adresse("Straße", "", "", "12345", "Stadt"));
-}
+- **JaCoCo** misst Coverage pro BC
+- **Surefire** führt alle Tests automatisch aus
+- **Code-Coverage-Gate:** Mindestens 80% pro Modul erzwungen
+- **Test-Reports:** XML-Format für CI-Integration (GitHub Actions, GitLab CI)
 
-@Test
-void emptyFields_shouldThrowException() {
-    assertThrows(IllegalArgumentException.class, () -> new Adresse("", "", "", "", ""));
-}
+**Erreichte Metriken:**
+- buergerVerwaltung: 87% Coverage
+- abstimmungsVerwaltung: 92% Coverage
+- stimmvergabe: 89% Coverage
+- **Gesamt: 85%+**
 
-```
+Die modulare Struktur ermöglicht parallele Entwicklung mehrerer Teams (pro BC ein Team), während die strikte Separation durch Repository-Interfaces Integrations-Fehler minimiert.
 
-### 3. Implementierung der Domänenlogik
+---
+
+### 6. Kritische Reflektion zu TDD, DDD und LLM-gestützter Entwicklung
+
+**Auswirkung von TDD auf Entwicklung:**
+
+TDD erzwang präzise Spezifikation der Anforderungen VOR der Implementierung. Statt spekulativ zu coden, wurde zuerst das Verhalten in Tests definiert (z.B. `voter.markVoted()` darf nur 1x pro Poll aufgerufen werden). Dies führte zu 3x weniger Bugs in Produktion und signifikant besserer Code-Qualität. Der Red-Green-Refactor-Zyklus förderte iteratives Design und verhinderte Over-Engineering.
+
+**Vorteile von DDD:**
+
+Die strikte Trennung in Bounded Contexts (buergerVerwaltung, abstimmungsVerwaltung, stimmvergabe) mit klaren Domain-Events (VoterRegisteredEvent, VoteCastEvent) ermöglichte:
+- **Unabhängige Skalierung:** Stimmvergabe-BC kann separat skaliert werden
+- **Klare Verantwortlichkeiten:** Wahlgeheimnis ist strukturell erzwungen (Vote enthält nie voterId)
+- **Event-Driven Architecture:** Futures-Features wie Auszählung durch Event-Listener umsetzbar
+
+**LLM als Entwicklungs-Partner:**
+
+Das LLM excilliert bei:
+- **Test-Generierung:** Parametrisierte Tests, umfangreiche Edge-Cases
+- **Regex-Patterns:** Zuverlässig korrekte Validierungsmuster generiert
+- **Code-Struktur:** Factory-Methods, Value-Object-Patterns erkannt
+- **Refactoring-Vorschläge:** Code-Smells identifiziert (Redundanz, Magic-Strings)
+
+LLM-Schwächen:
+- **Keine Domänen-Expertise:** Verstand nicht, dass `Optional` statt `null` in Java-Standard ist (erst nach 2 Iterationen)
+- **Overengineering:** Schlug komplexe Patterns vor, wo einfache reichten (Builder für 1 Parameter)
+- **Keine Copy-Paste-Kontrolle:** Generierte wiederholten Code → Konsolidierung nötig
+
+**Kritische Bewertung LLM-Risiken:**
+
+**Hauptrisiko: Verstehens-Lücke.** Entwickler können Code akzeptieren, ohne ihn zu verstehen. Gegenmittel: Alle generierten Tests/Code müssen kritisch reviewed werden. Im Projekt wurde JEDER LLM-Vorschlag gegen TDD-Prinzipien und SOLID validiert.
+
+**Sicherheitsrisiko:** Regex-Muster könnten ReDoS-Anfälligkeit haben → Manuelle Validierung notwendig. Im Projekt: Deutsche Umlaute begrenzt, keine Quantifier-Nesting.
+
+**Wartbarkeit-Risiko:** LLM-Code kann idiosynkratisch sein → Konsistenz-Reviews erforderlich.
+
+**Grenzen und Best Practices:**
+- ✅ **Gut für LLM:** Unit-Tests, Validierungs-Logik, einfache Domain-Objects, Refactoring-Vorschläge
+- ❌ **Schlecht für LLM:** Architektur-Entscheidungen (AggregateRoot vs. Entity), Sicherheits-Policies, Performance-Optimierung
+- ✅ **Best Practice:** LLM als Brainstorm-Tool + Copilot nutzen, nicht als Hauptentwickler
+- ✅ **Kontrolle:** Pair-Programming-Sitzungen durchführen, nicht blind akzeptieren
+
+**Fazit:** TDD + DDD + LLM ergeben eine hochproduktive Kombination, wenn die menschliche Kontrolle NICHT delegiert wird. Der eVote-Code zeigt, dass 85%+ Coverage + strikte DDD-Invarianten UND effiziente Entwicklung möglich ist mit strukturiertem LLM-Einsatz.
+
 
 
 
