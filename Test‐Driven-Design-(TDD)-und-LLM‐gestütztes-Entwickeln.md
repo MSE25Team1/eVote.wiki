@@ -236,17 +236,6 @@ void voterCannotVoteTwiceOnSamePoll() {
 
 ---
 
-### Neu recherchierte Fachbegriffe
-
-| Begriff | Definition | Relevanz für eVote |
-|---------|-----------|-------------------|
-| **Unit-of-Work Pattern** | Architektur-Pattern, der alle Änderungen an Objekten innerhalb einer Geschäfts-Operation in einer einzigen Transaktion sammelt | Verhindert verlorene Updates; atomare Persistierung kritisch für Wahlsystem |
-| **Anti-Corruption Layer (ACL)** | Design-Pattern, das die Domäne durch einen Adapter vor externer Komplexität schützt | Entkopplung von Keycloak; erlaubt spätere Migration ohne Domain-Änderungen |
-| **Aggregate-Root (AR)** | Oberste Entity eines Aggregates; Einstiegspunkt für alle Zugriffe | Nur über AR können Invarianten verwaltet werden; nur ARs erhalten Repositories |
-| **Idempotenz** | Eigenschaft einer Operation: mehrfache Ausführung mit gleicher Eingabe hat denselben Effekt wie einmalige | castVote mit gleicher correlationId sollte nie zu Duplikat-Votes führen |
-| **Transactional Application Service** | Service-Klasse, die Geschäftslogik orchestriert, Unit-of-Work startet/committet und Domain-Events publiziert | Unterschied zu Domain Service (nur Logik) oder Repository (nur Persistenz) |
-
-
 ## 2. Testfälle mit LLM generieren und validieren (TDD Schritt 1)
 
 ### Durchgeführter Prozess
@@ -295,7 +284,6 @@ Das LLM generierte auf Basis der grünen Tests eine initialen Java-Implementieru
 
 **Fehlgeschlagene LLM-Vorschläge:**
 - Mutable Voter-Objekte → Verworfen, immutable Pattern beibehalten
-- EntityListener-Annotationen ohne explizite Method-Beschriftung → Manuell mit `@PostPersist` ergänzt
 
 ---
 
@@ -308,7 +296,7 @@ Nach initialer Implementierung wurden folgende Code-Smells identifiziert und beh
 **1. Test-Redundanz:**
 - **Problem:** 8 separate Null/Empty-Tests pro Value-Object
 - **Lösung:** `@ParameterizedTest @ValueSource(strings = {"", " ", "\t"})` konsolidiert
-- **Effekt:** 50% Reduktion Test-Code, verbesserte Wartbarkeit
+- **Effekt:** Reduktion des Test-Codes, dadurch verbesserte Wartbarkeit
 
 **2. Regex-Duplikation:**
 - **Problem:** Validierungs-Pattern mehrfach im Code wiederholt
@@ -318,20 +306,15 @@ Nach initialer Implementierung wurden folgende Code-Smells identifiziert und beh
 **3. Hardcoded Strings:**
 - **Problem:** Test-Konstanten wie "Musterstraße" über 20 Tests verteilt
 - **Lösung:** Shared `@BeforeEach` Setup mit `VALID_NAME`, `VALID_ADRESSE`, `VALID_EMAIL`
-- **Lesbarkeit +25%**
+- **Lesbarkeit verbessert**
 
 **4. Unzureichende Edge-Cases:**
-- Ergänzt: Sonderzeichen-Kombinationen ("Müller-Schmidt-König"), Extremlängen (100+ Zeichen)
-- Poll-Tests: Zeitbasierte Edge-Cases (ExactBoundary-Tests für `now == startDate`)
-
-**Implementierte Verbesserungen:**
-- `Clock` Dependency-Injection für zeitsensitive Tests (deterministische Testbarkeit)
-- `List.copyOf()` in Poll.options für Immutability-Schutz
-- Exception-Messages aussagekräftig standardisiert ("Invalid [Field]: '[value]'. Must [constraint].")
+- Ergänzt: Sonderzeichen-Kombinationen, Umlaute und typisch deutsche Namen ("Müller-Schmidt-König"), Extremlängen (100+ Zeichen)
+- Poll-Tests: Zeitbasierte Edge-Cases (Startdatum = Enddatum, Enddatum in Vergangenheit)
+- Abdeckung con Branches in Konstruktoren für ungültige Inputs mussten explizit nachgefragt werden für 100% Coverage
 
 **Nicht implementierte Vorschläge:**
-- LLM schlug "Record-Types statt Klassen" vor → Verworfen (Java 14/15 zu neu, kompiliert nicht)
-- Builder-Pattern für `Voter.register()` → Verworfen (einfache Factory war ausreichend)
+- **TODO: Welche Vorschläge wurden nicht umgesetzt und warum?**
 
 ---
 
@@ -351,13 +334,17 @@ Die eVote-Domain ist in **drei Bounded Contexts** aufgeteilt:
 
 **CI-Pipeline (Maven + JaCoCo):**
 ```bash
-mvn clean test jacoco:report  # Tests + Coverage-Bericht
-mvn verify                     # Failsafe für Integration-Tests
+# Bei jedem Push in jedem Branch werden Unit-Tests ausgeführt
+mvn -B -DskipTests=false package
+# Check for 80% Test-Coverage on main-branch
+mvn -B jacoco:check
+# Bei Merge in main werden zusäzlich JaCoCo und Surefire Reports generiert und auf GitLab-Pages deployed
+mvn -B -DskipTests=false site jacoco:report
 ```
 - **JaCoCo** misst Coverage pro BC
 - **Surefire** führt alle Tests automatisch aus
 - **Code-Coverage-Gate:** Mindestens 80% pro Modul erzwungen
-- **Test-Reports:** XML-Format für CI-Integration (GitHub Actions, GitLab CI)
+- **Test-Reports:** Reports werden bei Main-Merges auf GitLab-Pages veröffentlicht
 
 **Erreichte Metriken:**
 - buergerVerwaltung: 87% Coverage
@@ -406,14 +393,19 @@ LLM-Schwächen:
 **Grenzen und Best Practices:**
 - ✅ **Gut für LLM:** Unit-Tests, Validierungs-Logik, einfache Domain-Objects, Refactoring-Vorschläge
 - ❌ **Schlecht für LLM:** Architektur-Entscheidungen (AggregateRoot vs. Entity), Sicherheits-Policies, Performance-Optimierung
-- ✅ **Best Practice:** LLM als Brainstorm-Tool + Copilot nutzen, nicht als Hauptentwickler
+- ✅ **Best Practice:** LLM als Brainstorm-Tool + Edge-Case-Generator nutzen, kann auch mit detaillierter Architekturbeschreibung bei der Grundimplementierung der Domänenlogik helfen. Github Copilot kann im Agenten-Modus auch durch selbständiges ausführen von Tests sich selbst iterativ verbessern. Gute Testabdeckung kann so also auch die LLM-Generierung verbessern.
 - ✅ **Kontrolle:** Pair-Programming-Sitzungen durchführen, nicht blind akzeptieren
 
 **Fazit:** TDD + DDD + LLM ergeben eine hochproduktive Kombination, wenn die menschliche Kontrolle NICHT delegiert wird. Der eVote-Code zeigt, dass 85%+ Coverage + strikte DDD-Invarianten UND effiziente Entwicklung möglich ist mit strukturiertem LLM-Einsatz.
 
+## Fachbegriffe, die die KI verwendet hat, aber erst recherchiert werden mussten
 
-
-
-
-
-
+| Begriff | Definition | Relevanz für eVote |
+|---------|-----------|-------------------|
+| **Unit-of-Work Pattern** | Architektur-Pattern, der alle Änderungen an Objekten innerhalb einer Geschäfts-Operation in einer einzigen Transaktion sammelt | Verhindert verlorene Updates; atomare Persistierung kritisch für Wahlsystem |
+| **Anti-Corruption Layer (ACL)** | Design-Pattern, das die Domäne durch einen Adapter vor externer Komplexität schützt | Entkopplung von Keycloak; erlaubt spätere Migration ohne Domain-Änderungen |
+| **Aggregate-Root (AR)** | Oberste Entity eines Aggregates; Einstiegspunkt für alle Zugriffe | Nur über AR können Invarianten verwaltet werden; nur ARs erhalten Repositories |
+| **Idempotenz** | Eigenschaft einer Operation: mehrfache Ausführung mit gleicher Eingabe hat denselben Effekt wie einmalige | castVote mit gleicher correlationId sollte nie zu Duplikat-Votes führen |
+| **Transactional Application Service** | Service-Klasse, die Geschäftslogik orchestriert, Unit-of-Work startet/committet und Domain-Events publiziert | Unterschied zu Domain Service (nur Logik) oder Repository (nur Persistenz) |
+| **POJO** | Plain Old Java Object; einfache Java-Klasse ohne spezielle Abhängigkeiten | Value Objects und Entities als POJOs halten Code einfach und testbar |
+| **ReDoS (Regular Expression Denial of Service)** | Angriff, bei dem komplexe Regex-Ausdrücke zu übermäßiger Backtracking-Zeit führen | Wichtig bei Validierungs-Regexen für Namen/Adressen; Sicherheitsrisiko minimieren |
