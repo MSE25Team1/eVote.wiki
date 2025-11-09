@@ -334,16 +334,14 @@ Die eVote-Domain ist in **drei Bounded Contexts** aufgeteilt:
 
 **CI-Pipeline (Maven + JaCoCo):**
 ```bash
-# Bei jedem Push in jedem Branch werden Unit-Tests ausgeführt
-mvn -B -DskipTests=false package
-# Check for 80% Test-Coverage on main-branch
-mvn -B jacoco:check
+# Bei jedem Push in jedem Branch werden Unit-Tests ausgeführt und 80% Coverage geprüft.
+mvn -B -DskipTests=false verify
 # Bei Merge in main werden zusäzlich JaCoCo und Surefire Reports generiert und auf GitLab-Pages deployed
 mvn -B -DskipTests=false site jacoco:report
 ```
 - **JaCoCo** misst Coverage pro BC
 - **Surefire** führt alle Tests automatisch aus
-- **Code-Coverage-Gate:** Mindestens 80% pro Modul erzwungen
+- **Code-Coverage-Gate:** Mindestens 80% pro Modul wird für Main-Merges erzwungen
 - **Test-Reports:** Reports werden bei Main-Merges auf GitLab-Pages veröffentlicht
 
 **Erreichte Metriken:**
