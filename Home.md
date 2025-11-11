@@ -18,7 +18,7 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 
 ## Gliederung der Übungen
 
-### [Übung 1 Git](https://github.com/MSE25Team1/eVote/wiki/Git-Grundlagen)
+### [1.-Git-Grundlagen](https://github.com/MSE25Team1/eVote/wiki/1.-Git-Grundlagen)
 #### Aufgabe 1: https://mse25team1.github.io/eVote/
 ### [2.-CI-CD-Pipeline](https://github.com/MSE25Team1/eVote/wiki/2.-CI-CD-Pipeline)
 ### [3.-UML-&-OOD(DDD))](https://github.com/MSE25Team1/eVote/wiki/3.-UML-&-OOD(DDD))
