@@ -12,6 +12,10 @@ mvn site
 mvn jacoco:report
 # Reports local hosten
 python -m http.server 8000 --directory target/site
+
+#alternativ:
+start target/site/jacoco/index.html
+
 # localhost:8000 im Browser aufrufen
 ```
 
@@ -21,6 +25,8 @@ python -m http.server 8000 --directory target/site
 cd frontend/server
 npm install
 npm start
+
+# Aufruf in Browser unter http://localhost:3000/
 # Strg+C zum Beenden
 ```
 
