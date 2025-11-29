@@ -1,5 +1,8 @@
 ## Zwischenstand und Ergebnis der Aufgabenpriorisierung
 
+<img width="331" height="623" alt="image" src="https://github.com/user-attachments/assets/a7eaedb8-a5f9-4711-bd49-4cbff1c6d4d4" />
+<img width="166" height="125" alt="image" src="https://github.com/user-attachments/assets/a0082f54-f309-455a-859f-8298563326e8" />
+
 ## Feedback
 
 **Die Dokumentation erwähnt "InMemory-Repositories" – eine kurze Erklärung, warum keine Datenbankanbindung gewählt wurde, wäre hilfreich.**
