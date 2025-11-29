@@ -24,5 +24,9 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 ### [3. UML-&-OOD(DDD))](https://github.com/MSE25Team1/eVote/wiki/3.-UML-&-OOD(DDD))
 ### [4. Test‐Driven Design (TDD) und LLM‐gestütztes Entwickeln](https://github.com/MSE25Team1/eVote/wiki/4.-Test%E2%80%90Driven-Design-(TDD)-und-LLM%E2%80%90gest%C3%BCtztes-Entwickeln)
 ### [5. MET & Frontend](https://github.com/MSE25Team1/eVote/wiki/5.-MET-&-Frontend)
+-----
+### [Zwischenstand/Arbeit mit dem Feedback](https://github.com/MSE25Team1/eVote/wiki/Zwischenstand-%E2%80%90-Arbeit-mit-dem-Feedback)
+-----
+### [6. ToDo](ToDo)
 
 
