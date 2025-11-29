@@ -1,3 +1,7 @@
+## Zwischenstand und Ergebnis der Aufgabenpriorisierung
+
+## Feedback
+
 **Die Dokumentation erwähnt "InMemory-Repositories" – eine kurze Erklärung, warum keine Datenbankanbindung gewählt wurde, wäre hilfreich.**
 
 --> Wir nutzen InMemory-Repositories, weil für dieses Projekt der Fokus auf der Domänenlogik liegt und eine echte Datenbank unnötigen technischen Overhead verursachen würde.
