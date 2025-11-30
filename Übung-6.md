@@ -72,65 +72,6 @@ Ein AOP-Aspect könnte messen:
 * Wie lange createVoter()?
 * Wie lange dauert Einlesen des Polls?
 
-
-
-
-
-## 2. Wiederholende Funktionalitäten im Projekt
-Frontend Wiederholungen (sichtbar in euren JS-Modulen)
-### a) Fehleranzeigen / Erfolgsmeldungen
-
-In dom.js habt ihr:
-
-renderSuccess()
-
-renderError()
-
-Das ist bereits eine „Mini-Form von Aspekt-Auslagerung“ – ein zentrales Cross-cutting Pattern.
-
-b) Fetch-Calls
-
-Beispiel: createVoter in voterApi.js:
-
-POST
-
-JSON-Header
-
-Fehlerhandling
-→ kommt in fast jeder API-Funktion vor.
-
-### c) Navigations-Events
-
-Beispiel profilBtn in login.js fragt Navigation aus vielen Stellen ab.
-
-Backend Wiederholungen (Java/Spring)
-
-Basierend auf euren JavaKLassen wie:
-
-VoterService
-
-VoterRepository
-
-PollRepository
-
-PollEndedEvent
-
-VoterAssembler
-
-Wiederholungen:
-
-Validierungslogik
-
-Error-Handling
-
-Logging
-
-Berechtigungsprüfungen (z. B. darf voten?)
-
-Repository-Operationen tracken
-
-→ absolut typische AOP-Kandidaten
-
 ## 3. Potenzielle AOP-Anwendungsfälle in eurem eVote-System
 ### 1) Logging-Aspekt (empfohlen umzusetzen)
 
@@ -152,24 +93,22 @@ public class LoggingAspect {
 }
 
 
-🔍 Warum perfekt?
+Warum perfekt?
 
-reduziert massiv Wiederholungen
-
-verschmutzt die Fachlogik nicht
-
-liefert genau, was Lehrprojekt verlangt
+* reduziert massiv Wiederholungen
+* verschmutzt die Fachlogik nicht
+* liefert genau, was Lehrprojekt verlangt
 
 2) Validierungs-Aspekt
 
 Statt überall:
 
-if(email invalid) throw new IllegalArgumentException
-
+* if(email invalid) throw new IllegalArgumentException
 
 kann man einen Validator-Aspekt nutzen, der z. B. alle DTOs prüft.
 
 Bsp.: createVoter(d) ➝ DTO Validation.
+
 
 ### 3) Security-Aspekt
 
