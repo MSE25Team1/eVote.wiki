@@ -15,10 +15,25 @@ Der Weaving-Prozess beschreibt das „Einweben“ von Aspekten in den eigentlich
 
 ## (b) Nun analysieren Sie Ihr Projekt spezifisch auf:
 ### a) Logging
+#### System Logs
 Beispiele, die Logging benötigen würden:
 * jeder API-Call (z. B. POST /api/voter in createVoter )
 * jede Stimmabgabe
 * jeder Fehler in Command-Handlern
+
+#### Audit Logs
+
+Ein Wahlsystem braucht Audit:
+
+* wer hat wann einen Bürger registriert
+* wann wurde eine Stimme abgegeben (ohne Option offenzulegen)
+* wann wurde ein Poll geschlossen
+Auditing zieht sich quer durch alle Domain-Events:
+
+* VoterRegisteredEvent
+* VoteCastEvent
+* PollEndedEvent
+
 
 ### b) Validierung & Security Checks
 Beispiele:
@@ -41,54 +56,22 @@ Diese Checks sind übergreifend, aber gehören nicht zur Fachlogik einer Abstimm
 ### c) Exception Handling
 
 Überall im Code finden sich Muster wie:
+* try { … } catch(e) { renderError("…") } (z. B. in buerger-create.js )
+Auf dem Server (Spring) wäre es perfekt: zentraler @ControllerAdvice
 
-try { … } catch(e) { renderError("…") }
-
-
-(z. B. in buerger-create.js )
-
-Auf dem Server (Spring) wäre es perfekt:
-
-zentraler @ControllerAdvice
-
-AOP-Aspekt, der Exceptions abfängt, loggt und als API-Fehler mappt
-
-
+* **AOP-Aspekt, der Exceptions abfängt, loggt und als API-Fehler mappt****
 
 ### d) Performance-Monitoring
 
 Für ein Voting-System wichtig:
-
-Antwortzeiten der Services (Bürger erstellen, Vote casten)
-
-Verzögerungen bei Repositories (InMemoryRepo → später DB)
+* Antwortzeiten der Services (Bürger erstellen, Vote casten)
+* Verzögerungen bei Repositories (InMemoryRepo → später DB)
 
 Ein AOP-Aspect könnte messen:
+* Wie lange benötigt registerVote()?
+* Wie lange createVoter()?
+* Wie lange dauert Einlesen des Polls?
 
-Wie lange benötigt registerVote()?
-Wie lange createVoter()?
-Wie lange dauert Einlesen des Polls?
-
-
-### e) Auditing
-
-Ein Wahlsystem braucht Audit Trails:
-
-wer hat wann einen Bürger registriert
-
-wann wurde eine Stimme abgegeben (ohne Option offenzulegen)
-
-wann wurde ein Poll geschlossen
-
-Auditing zieht sich quer durch alle Domain-Events:
-
-VoterRegisteredEvent
-
-VoteCastEvent
-
-PollEndedEvent
-
-→ ideal für AOP, da überall gleicher Mechanismus.
 
 
 
