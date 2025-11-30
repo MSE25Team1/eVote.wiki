@@ -31,10 +31,10 @@ Validierung wiederholt sich überall:
 * Bürger anzeigen
 * Vote abgeben
 * Vote zurückziehen
-* Security-Belange wie:
-** Token-Prüfung
-** Berechtigungen
-** Prüfung „User darf nur 1x abstimmen“
+Security-Belange wie:
+* Token-Prüfung
+* Berechtigungen
+* Prüfung „User darf nur 1x abstimmen“
 Diese Checks sind übergreifend, aber gehören nicht zur Fachlogik einer Abstimmung oder Bürgerregistrierung → klassisches AOP (104-108 in Vote Service).
 
 
