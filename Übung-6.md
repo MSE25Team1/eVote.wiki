@@ -31,7 +31,7 @@ Validierung wiederholt sich überall:
 * Bürger anzeigen
 * Vote abgeben
 * Vote zurückziehen
-Security-Belange wie:
+* Security-Belange wie:
 * Token-Prüfung
 * Berechtigungen
 * Prüfung „User darf nur 1x abstimmen“
