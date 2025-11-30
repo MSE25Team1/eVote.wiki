@@ -19,26 +19,22 @@ Beispiele, die Logging benötigen würden:
 * jeder API-Call (z. B. POST /api/voter in createVoter )
 * jede Stimmabgabe
 * jeder Fehler in Command-Handlern
-* Starten des Servers (server.js loggt aktuell schlicht "http://localhost:3000")
 
 ### b) Validierung & Security Checks
 Beispiele:
-
-Voter-Eingaben im Backend (Name, Adresse, E-Mail aus buerger-create.js → createVoter im Backend)
-
-Identitätsprüfung beim Stimmen (voterId aus voting001.html)
+* Voter-Eingaben im Backend (E-Mail auch im Backend)
+*** Identitätsprüfung beim Stimmen (voterId aus voting001.html) Z.105 105 im Vote Service**
 
 Warum Cross-cutting?
 Validierung wiederholt sich überall:
-
 * Bürger anlegen
 * Bürger anzeigen
 * Vote abgeben
 * Vote zurückziehen
 * Security-Belange wie:
-* Token-Prüfung
-* Berechtigungen
-* Prüfung „User darf nur 1x abstimmen“
+** Token-Prüfung
+** Berechtigungen
+** Prüfung „User darf nur 1x abstimmen“
 * Diese Checks sind übergreifend, aber gehören nicht zur Fachlogik einer Abstimmung oder Bürgerregistrierung → klassisches AOP.
 
 
