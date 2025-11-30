@@ -35,7 +35,7 @@ Validierung wiederholt sich überall:
 ** Token-Prüfung
 ** Berechtigungen
 ** Prüfung „User darf nur 1x abstimmen“
-Diese Checks sind übergreifend, aber gehören nicht zur Fachlogik einer Abstimmung oder Bürgerregistrierung → klassisches AOP.
+Diese Checks sind übergreifend, aber gehören nicht zur Fachlogik einer Abstimmung oder Bürgerregistrierung → klassisches AOP (104-108 in Vote Service).
 
 
 ### c) Exception Handling
