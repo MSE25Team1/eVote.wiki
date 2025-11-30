@@ -22,7 +22,7 @@ start target/site/jacoco/index.html
 ## Frontend starten
 
 ```sh
-cd frontend/server
+cd src/main/frontend/server  
 npm install
 npm start
 
