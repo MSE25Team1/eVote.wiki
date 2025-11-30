@@ -2,19 +2,19 @@
 Umgesetzt:
  * Neuer POST /api/vote Endpunkt erlaubt nun das abgeben einer Stimme per API-Request.
 Todo: 
-- [] VoterSeeder, der beim Start der SpringBootApplikation einen Testnutzer anlegt und speichert.
-- [] PollSeeder, der beim Start der SpringBootApplikation eine Testabstimmung anlegt, bei der der Testnutzer dann über das Frontend eine Stimme abgeben kann.
+- [ ] VoterSeeder, der beim Start der SpringBootApplikation einen Testnutzer anlegt und speichert.
+- [ ] PollSeeder, der beim Start der SpringBootApplikation eine Testabstimmung anlegt, bei der der Testnutzer dann über das Frontend eine Stimme abgeben kann.
 
 # 2. Frontend
 Umgesetzt:
 * Respnsivität
 * Nuterinteraktion verbessert
 TODOs:
-- [] Nutzerprofil aktualisieren
+- [ ] Nutzerprofil aktualisieren
   Aktuell wird hier noch der alte Backend-Endpunkt zum registrieren von neuen Bürgern aufgerufen. stattdessen müssen hier die aktuellen Bürgerinfos abgerufen werden und im Formular dargestellt werden, dann zur Aktualiserung der Email, fehlt im Backend auch noch entsprechende Endpunkte die das Update des Voters erlauben.
-- [] Stimme abgegebn
+- [ ] Stimme abgegebn
   Der Enpunkt POST /api/vote ist im Backend angelegt. Das Frontend muss nun noch diesen Aufrufen wenn auf der Abstimmungsseite eine Option submitted wird.
-- [] Damit obige Frontend-Funktionalitäten funktionieren, muss das Frontend auch noch den aktuellen eingeloggten User kennen. Das heißt irgendein Prototypischer Prozess (Siehe Backend-ToDo) muss beim Starten der Evote-Anwendung einen Beispiel-User erstellen und speichern, sodass das Frontend dann die Profil-Aktulaiserungs und Stimmabgeben Features aus der Perspektive diesen Nutzers durchführen kann.
+- [ ] Damit obige Frontend-Funktionalitäten funktionieren, muss das Frontend auch noch den aktuellen eingeloggten User kennen. Das heißt irgendein Prototypischer Prozess (Siehe Backend-ToDo) muss beim Starten der Evote-Anwendung einen Beispiel-User erstellen und speichern, sodass das Frontend dann die Profil-Aktulaiserungs und Stimmabgeben Features aus der Perspektive diesen Nutzers durchführen kann.
 
 # 3. Aspect Oriented Programming (AOP): Setzen Sie sich mit den Grundlagen von AOP auseinander
 ## (a) Erarbeiten Sie hierbei die Kernkonzepte:
