@@ -1,15 +1,12 @@
 # 1. Backend
-Umgesetzt:
- * Neuer POST /api/vote Endpunkt erlaubt nun das abgeben einer Stimme per API-Request.
-Todo: 
+- [x] Neuer POST /api/vote Endpunkt erlaubt nun das abgeben einer Stimme per API-Request.
 - [ ] VoterSeeder, der beim Start der SpringBootApplikation einen Testnutzer anlegt und speichert.
 - [ ] PollSeeder, der beim Start der SpringBootApplikation eine Testabstimmung anlegt, bei der der Testnutzer dann über das Frontend eine Stimme abgeben kann.
 
 # 2. Frontend
 Umgesetzt:
-* Respnsivität
-* Nuterinteraktion verbessert
-TODOs:
+- [x] Respnsivität
+- [x] Nuterinteraktion verbessert
 - [ ] Nutzerprofil aktualisieren
   Aktuell wird hier noch der alte Backend-Endpunkt zum registrieren von neuen Bürgern aufgerufen. stattdessen müssen hier die aktuellen Bürgerinfos abgerufen werden und im Formular dargestellt werden, dann zur Aktualiserung der Email, fehlt im Backend auch noch entsprechende Endpunkte die das Update des Voters erlauben.
 - [ ] Stimme abgegebn
