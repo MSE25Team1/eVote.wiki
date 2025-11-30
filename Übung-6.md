@@ -14,14 +14,14 @@ Advice ist der zusätzliche Code, den ein Aspekt an einer bestimmten Stelle im P
 Der Weaving-Prozess beschreibt das „Einweben“ von Aspekten in den eigentlichen Programmcode. Dabei kombiniert der AOP-Compiler (z. B. AspectJ) die Klassen und die definierten Aspekte anhand der Pointcut-Regeln und fügt den entsprechenden Advice-Code automatisch an den vorgesehenen Stellen ein. So entstehen „verwobene“ Klassen, die zusätzliche Funktionalität besitzen, ohne dass der ursprüngliche Quellcode direkt verändert werden musste. 
 
 ## (b) Nun analysieren Sie Ihr Projekt spezifisch auf:
-a) Logging
+### a) Logging
 Beispiele, die Logging benötigen würden:
 * jeder API-Call (z. B. POST /api/voter in createVoter )
 * jede Stimmabgabe
 * jeder Fehler in Command-Handlern
 * Starten des Servers (server.js loggt aktuell schlicht "http://localhost:3000")
 
-b) Validierung & Security Checks
+### b) Validierung & Security Checks
 Beispiele:
 
 Voter-Eingaben im Backend (Name, Adresse, E-Mail aus buerger-create.js → createVoter im Backend)
@@ -42,7 +42,7 @@ Validierung wiederholt sich überall:
 * Diese Checks sind übergreifend, aber gehören nicht zur Fachlogik einer Abstimmung oder Bürgerregistrierung → klassisches AOP.
 
 
-c) Exception Handling
+### c) Exception Handling
 
 Überall im Code finden sich Muster wie:
 
@@ -59,7 +59,7 @@ AOP-Aspekt, der Exceptions abfängt, loggt und als API-Fehler mappt
 
 
 
-d) Performance-Monitoring
+### d) Performance-Monitoring
 
 Für ein Voting-System wichtig:
 
@@ -74,7 +74,7 @@ Wie lange createVoter()?
 Wie lange dauert Einlesen des Polls?
 
 
-e) Auditing
+### e) Auditing
 
 Ein Wahlsystem braucht Audit Trails:
 
@@ -97,9 +97,9 @@ PollEndedEvent
 
 
 
-2. Wiederholende Funktionalitäten im Projekt
+## 2. Wiederholende Funktionalitäten im Projekt
 Frontend Wiederholungen (sichtbar in euren JS-Modulen)
-a) Fehleranzeigen / Erfolgsmeldungen
+### a) Fehleranzeigen / Erfolgsmeldungen
 
 In dom.js habt ihr:
 
@@ -120,7 +120,7 @@ JSON-Header
 Fehlerhandling
 → kommt in fast jeder API-Funktion vor.
 
-c) Navigations-Events
+### c) Navigations-Events
 
 Beispiel profilBtn in login.js fragt Navigation aus vielen Stellen ab.
 
@@ -152,8 +152,8 @@ Repository-Operationen tracken
 
 → absolut typische AOP-Kandidaten
 
-✅ 3. Potenzielle AOP-Anwendungsfälle in eurem eVote-System
-1) Logging-Aspekt (empfohlen umzusetzen)
+## 3. Potenzielle AOP-Anwendungsfälle in eurem eVote-System
+### 1) Logging-Aspekt (empfohlen umzusetzen)
 
 Z. B. Spring AOP:
 
@@ -192,7 +192,7 @@ kann man einen Validator-Aspekt nutzen, der z. B. alle DTOs prüft.
 
 Bsp.: createVoter(d) ➝ DTO Validation.
 
-3) Security-Aspekt
+### 3) Security-Aspekt
 
 Prüft:
 
@@ -217,7 +217,7 @@ public Object measure(ProceedingJoinPoint pjp) throws Throwable {
     return result;
 }
 
-5) Event-Auditing-Aspekt
+### 5) Event-Auditing-Aspekt
 
 Für Domain-Events wie VoteCastEvent oder VoterRegisteredEvent.
 
