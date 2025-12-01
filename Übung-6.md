@@ -90,6 +90,53 @@ Ein AOP-Aspect könnte messen:
 
 ## 4. Umsetzung: Logging-AOP
 
+# AOP-Logging für eVote
+
+## Überblick
+
+Zwei Aspects implementieren **Cross-Cutting Concerns** für strukturiertes Logging:
+
+#### LoggingAspect - Exception-Logging
+
+```java
+@Aspect
+@Component
+public class LoggingAspect {
+    @Before("execution(* evote.*.application.*Service.*(..))")
+    public void logBeforeServiceMethod(JoinPoint joinPoint) { ... }
+
+    @AfterThrowing(pointcut = "execution(* evote.*.application.*Service.*(..))", 
+                   throwing = "error")
+    public void logServiceErrors(JoinPoint joinPoint, Throwable error) { ... }
+}
+```
+
+#### RequestLoggingAspect - HTTP-Request-Logging
+
+```java
+@Aspect
+@Component
+public class RequestLoggingAspect {
+    @Before("execution(* evote.*.infrastructure.web.*Controller.*(..))")
+    public void logBeforeControllerMethod(JoinPoint joinPoint) { ... }
+
+    @After("execution(* evote.*.infrastructure.web.*Controller.*(..))")
+    public void logAfterControllerMethod(JoinPoint joinPoint) { ... }
+}
+```
+
+### AOP-Konzepte
+
+| Konzept | Umsetzung |
+|---------|-----------|
+| **Cross-Cutting Concern** | Logging durchschneidet Services & Controller |
+| **Pointcut** | `execution(* evote.*.application.*Service.*(..))` & `execution(* evote.*.infrastructure.web.*Controller.*(..))` |
+| **Advice-Typen** | `@Before`, `@After`, `@AfterThrowing` |
+| **Weaving** | Compile-time via AspectJ (konfiguriert in `pom.xml`) |
+| **Join Point** | Methoden-Aufrufe in Service & Controller |
+
+**Ergebnis:** Automatisches Logging ohne Code-Änderungen in Services/Controllern.
+
 ## 5. LLM-Einsatz für AOP: AOP-Integration für Transaktionsmanagement
 
 ### Kontext
