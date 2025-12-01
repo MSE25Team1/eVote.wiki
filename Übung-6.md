@@ -88,11 +88,9 @@ Ein AOP-Aspect könnte messen:
 * Wie lange createVoter()?
 * Wie lange dauert Einlesen des Polls?
 
-## 4. Umsetzung: Logging-AOP
+## 4. Umsetzung: Logging-AOP (Siehe [PR#30](https://github.com/MSE25Team1/eVote/pull/30))
 
-# AOP-Logging für eVote
-
-## Überblick
+### Überblick
 
 Zwei Aspects implementieren **Cross-Cutting Concerns** für strukturiertes Logging:
 
