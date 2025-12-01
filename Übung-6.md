@@ -125,6 +125,23 @@ public class RequestLoggingAspect {
 }
 ```
 
+#### Loging-Output Beispiel:
+
+```log
+# requests.log
+2025-12-02 00:24:47 - [REQUEST START] POST /api/voter - Method: create - Args: [VoterCreateRequest[name=NameRequest[vorname=Max, nachname=Mustermann], email=max.mustermann@example.org2, adresse=AdresseRequest[strasse=Musterstraße 12, plz=12345, ort=Musterstadt], wahlkreis=101]]
+2025-12-02 00:24:47 - [REQUEST END] POST /api/voter - Method: create - Duration: 3ms
+
+# Konsole
+2025-12-02 00:24:47 [http-nio-8080-exec-2] INFO  evote.requests - [REQUEST END] POST /api/voter - Method: create - Duration: 3ms
+
+# error.log
+2025-12-02 00:24:47 [http-nio-8080-exec-2] ERROR evote.errors - Fehler in VoterService.create: Ungültige E-Mail-Adresse: max.mustermann@example.org2
+java.lang.IllegalArgumentException: Ungültige E-Mail-Adresse: max.mustermann@example.org2
+	at evote.buergerverwaltung.domain.valueobjects.Email.<init>(Email.java:7)
+        ...
+```
+
 ### AOP-Konzepte
 
 | Konzept | Umsetzung |
