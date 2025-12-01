@@ -88,3 +88,55 @@ Ein AOP-Aspect könnte messen:
 * Wie lange benötigt registerVote()?
 * Wie lange createVoter()?
 * Wie lange dauert Einlesen des Polls?
+
+## 4. Umsetzung: Logging-AOP
+
+## 5. LLM-Einsatz für AOP: AOP-Integration für Transaktionsmanagement
+
+### Kontext
+
+Der LLM identifizierte **Transaktionalität** als Cross-cutting Concern und empfahl ein Staging-Pattern mit ThreadLocal für InMemory-Repositories, kombiniert mit `@Transactional`-Annotation.
+
+## #LLM-Empfehlung
+
+- `@Transactional` auf `VoteService.create()` zur zentralen Transaktionsverwaltung
+- Komplexe `TransactionalInMemoryRepositories` mit separaten `committed` und `staged` Maps
+- `TransactionSynchronization` Callbacks für Commit/Rollback-Szenarien
+- Umfangreiche Test-Suite (~400 Zeilen)
+
+**Bewertung:** Technisch korrekt, aber praktisch ineffizient.
+
+### Kritische Reflexion
+
+Die Implementierung offenbarte fundamentale Probleme:
+
+1. **Redundante Komplexität:** InMemory-Repositories duplizieren Hibernate-Funktionalität
+2. **Begrenzte Lebensdauer:** Nur für Entwicklungsphase relevant
+3. **Migration-Overhead:** Code wird bei JPA/Hibernate-Wechsel obsolet
+
+### Pragmatische Entscheidung
+
+**TransactionalInMemoryRepositories werden NICHT implementiert.**
+
+**@Transactional wird für JPA/Hibernate-Phase reserviert.**
+
+#### Begründung
+
+- **YAGNI-Prinzip:** 400 Zeilen Code für 3 Monate Entwicklung nicht wirtschaftlich
+- **Migration-First:** JPA + PostgreSQL werden ohnehin kommen
+- **Progressive Enhancement:** Einfach mit InMemory starten, später optimieren
+
+### Learnings
+
+1. Technische Korrektheit ≠ praktische Notwendigkeit
+2. Feature-Lebensdauer in Architektur-Entscheidungen berücksichtigen
+3. AOP strategisch für langfristige Concerns nutzen
+
+### Ausblick
+
+Bei Migration zu **JPA 3.0 + Hibernate + PostgreSQL**: (oder ander DB, noch nicht abgestimmt)
+- `@Transactional` wird unmittelbar aktiviert
+- Hibernate übernimmt Transaktionsverwaltung automatisch
+- **Zero-Code-Change** dank AOP
+
+**Fazit:** LLM-Analyse war wertvoll für Ideenfindung, kritische Eigenanalyse führte aber zu besserer, pragmatischerer Lösung.
