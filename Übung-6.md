@@ -1,12 +1,14 @@
 # 1. Backend
-- [x] Neuer POST /api/vote Endpunkt erlaubt nun das abgeben einer Stimme per API-Request.
+- [x] Neuer POST /api/vote Endpunkt erlaubt nun das abgeben einer Stimme per API-Request. Siehe [branch feature/stimmvergabe-frontend](https://github.com/MSE25Team1/eVote/tree/feature/stimmvergabe-frontend)
 - [ ] VoterSeeder, der beim Start der SpringBootApplikation einen Testnutzer anlegt und speichert.
 - [ ] PollSeeder, der beim Start der SpringBootApplikation eine Testabstimmung anlegt, bei der der Testnutzer dann über das Frontend eine Stimme abgeben kann.
 
 # 2. Frontend
 Umgesetzt:
-- [x] Respnsivität
-- [x] Nuterinteraktion verbessert
+- [x] UI-Redesign und Nutzerfreundlichkeit siehe [PR#28](https://github.com/MSE25Team1/eVote/pull/28)
+  * Die Hauptseiten (index.html, buerger.html) wurden mit Bootstrap 5 und Icons (über CDN) komplett überarbeitet – inklusive neuer Navigationsleiste, Footer und barrierearmerer Struktur.
+  * Die Profilseite (buerger.html) erlaubt nun nur noch die Bearbeitung der E-Mail-Adresse (restliche Felder sind schreibgeschützt) und enthält ein Feedback-Formular. 
+  * Die Startseite (index.html) zeigt ein übersichtliches Dashboard mit klaren Abschnitten für Profil, aktive/abgeschlossene Abstimmungen und Projektinformationen.
 - [ ] Nutzerprofil aktualisieren
   Aktuell wird hier noch der alte Backend-Endpunkt zum registrieren von neuen Bürgern aufgerufen. stattdessen müssen hier die aktuellen Bürgerinfos abgerufen werden und im Formular dargestellt werden, dann zur Aktualiserung der Email, fehlt im Backend auch noch entsprechende Endpunkte die das Update des Voters erlauben.
 - [ ] Stimme abgegebn
