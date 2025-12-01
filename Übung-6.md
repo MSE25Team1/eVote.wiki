@@ -4,7 +4,6 @@
 - [ ] PollSeeder, der beim Start der SpringBootApplikation eine Testabstimmung anlegt, bei der der Testnutzer dann über das Frontend eine Stimme abgeben kann.
 
 # 2. Frontend
-Umgesetzt:
 - [x] UI-Redesign und Nutzerfreundlichkeit siehe [PR#28](https://github.com/MSE25Team1/eVote/pull/28)
   * Die Hauptseiten (index.html, buerger.html) wurden mit Bootstrap 5 und Icons (über CDN) komplett überarbeitet – inklusive neuer Navigationsleiste, Footer und barrierearmerer Struktur.
   * Die Profilseite (buerger.html) erlaubt nun nur noch die Bearbeitung der E-Mail-Adresse (restliche Felder sind schreibgeschützt) und enthält ein Feedback-Formular. 
@@ -97,7 +96,7 @@ Ein AOP-Aspect könnte messen:
 
 Der LLM identifizierte **Transaktionalität** als Cross-cutting Concern und empfahl ein Staging-Pattern mit ThreadLocal für InMemory-Repositories, kombiniert mit `@Transactional`-Annotation.
 
-## #LLM-Empfehlung
+### LLM-Empfehlung
 
 - `@Transactional` auf `VoteService.create()` zur zentralen Transaktionsverwaltung
 - Komplexe `TransactionalInMemoryRepositories` mit separaten `committed` und `staged` Maps
