@@ -12,7 +12,7 @@ TODO:
 ## 3. Collection Processing
 
 TODO: 
-* ?
+* mind. zwei passende Bsp. umsetzen
 
 ## 4. Reflexion
 
