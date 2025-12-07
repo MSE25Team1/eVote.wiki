@@ -195,7 +195,7 @@ Die Implementierung offenbarte fundamentale Probleme:
 
 ### Ausblick
 
-Bei Migration zu **JPA 3.0 + Hibernate + PostgreSQL**: (oder ander DB, noch nicht abgestimmt)
+Bei eier eventuellen Migration zu **JPA 3.0 + Hibernate + PostgreSQL**: (oder ander DB, vermutlich nicht im Rahmen)
 - `@Transactional` wird unmittelbar aktiviert
 - Hibernate übernimmt Transaktionsverwaltung automatisch
 - **Zero-Code-Change** dank AOP
