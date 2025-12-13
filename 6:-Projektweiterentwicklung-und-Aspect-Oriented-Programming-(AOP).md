@@ -3,7 +3,7 @@
 - [ ] VoterSeeder, der beim Start der SpringBootApplikation einen Testnutzer anlegt und speichert. (Pascal)
 - [ ] PollSeeder, der beim Start der SpringBootApplikation eine Testabstimmung anlegt, bei der der Testnutzer dann über das Frontend eine Stimme abgeben kann. (Pascal)
 - [ ] Neuer PUT /api/voter Endpnkt der das aktualisieren der Profildaten wie Email eines existiereden Bürgers erlaubt. (Felix)
-- [ ] Neuer Get /api/voter Endpunkt, der das Abrufen von Bürger Daten erlaubt
+- [ ] Neuer Get /api/voter Endpunkt, der das Abrufen von Bürger Daten erlaubt (Felix)
 
 # 2. Frontend
 - [x] UI-Redesign und Nutzerfreundlichkeit siehe [PR#28](https://github.com/MSE25Team1/eVote/pull/28)
