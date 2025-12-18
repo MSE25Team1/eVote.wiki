@@ -5,16 +5,25 @@
 eVote – Online-Abstimmungssystem für Bürgerbefragungen
 Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler Bürgerbefragungen und Abstimmungen über kommunale Themen oder städtische Projekte. Ziel ist es, demokratische Entscheidungsprozesse durch eine moderne, nutzerfreundliche und transparente Online-Lösung zu unterstützen.
 
-## Teammitglieder
 
 ## Technologie-Stack
-* Programmiersprache: Java
-* IDE: InteliJ
-* Frameworks: Bootstrap (Frontend)
-* Datenbank: 
-* Deployment: GitHub Actions + GitHub Pages
-* Tests: 
-* Versionskontrolle: Git + GitHub
+
+### Backend
+
+- Java 17 – stabile LTS-Version 
+- Spring Boot – Webserver, REST-API und Dependency Injection
+- Maven – Build, Tests und Reports 
+- JUnit 5 & Mockito – Unit-Tests 
+- JaCoCo – Testabdeckung mit Mindestanforderung 
+- AspectJ – Logging und Cross-Cutting Concerns 
+- **InMemory-Persistenz** – bewusst ohne Datenbank
+
+### Frontend
+
+- HTML, CSS, JavaScript – bewusst ohne Framework 
+- Bootstrap 5 – Layout und Basis-Styling 
+- Node.js mit Express – lokaler Dev-Server 
+- Mock-Login – keine echte Authentifizierung
 
 ## Gliederung der Übungen
 
@@ -28,7 +37,7 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 ### [Zwischenstand/Feedback](https://github.com/MSE25Team1/eVote/wiki/Zwischenstand-%E2%80%90-Arbeit-mit-dem-Feedback)
 -----
 ### [6. Projektweiterentwicklung & AOP](https://github.com/MSE25Team1/eVote/wiki/6:-Projektweiterentwicklung-und-Aspect-Oriented-Programming-(AOP))
-### [7.  Funktionale Programmierkonzepte](https://github.com/MSE25Team1/eVote/wiki#7--funktionale-programmierkonzepte)
+### [7.  Funktionale Programmierkonzepte](https://github.com/MSE25Team1/eVote/wiki/7.-Funktionale-Programmierkonzepte-in-der-Projektentwicklung)
 
 
 
