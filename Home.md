@@ -16,11 +16,11 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 - JUnit 5 & Mockito – Unit-Tests 
 - JaCoCo – Testabdeckung mit Mindestanforderung 
 - AspectJ – Logging und Cross-Cutting Concerns 
-- **InMemory-Persistenz** – bewusst ohne Datenbank
+- InMemory-Persistenz – ohne Datenbank
 
 ### Frontend
 
-- HTML, CSS, JavaScript – bewusst ohne Framework 
+- HTML, CSS, JavaScript – ohne Framework 
 - Bootstrap 5 – Layout und Basis-Styling 
 - Node.js mit Express – lokaler Dev-Server 
 - Mock-Login – keine echte Authentifizierung
