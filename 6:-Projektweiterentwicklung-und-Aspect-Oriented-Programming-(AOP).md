@@ -3,7 +3,7 @@
 - [x] DemoDaten Seeden siehe [PR#34](https://github.com/MSE25Team1/eVote/pull/34)
   - VoterSeeder, der beim Start der SpringBootApplikation einen Testnutzer anlegt und speichert.
   - PollSeeder, der beim Start der SpringBootApplikation eine Testabstimmung anlegt, bei der der Testnutzer dann über das Frontend eine Stimme abgeben kann.
-- [ ] Neuer PUT /api/voter Endpnkt der das aktualisieren der Profildaten wie Email eines existiereden Bürgers erlaubt. (Felix)
+- [x] Neuer PUT /api/voter Endpnkt der das aktualisieren der Profildaten wie Email eines existiereden Bürgers erlaubt. (Felix)
 
 # 2. Frontend
 - [x] UI-Redesign und Nutzerfreundlichkeit siehe [PR#28](https://github.com/MSE25Team1/eVote/pull/28)
@@ -12,7 +12,7 @@
   * Die Startseite (index.html) zeigt ein übersichtliches Dashboard mit klaren Abschnitten für Profil, aktive/abgeschlossene Abstimmungen und Projektinformationen.
 - [ ] Nutzerprofil aktualisieren
   Aktuell wird hier noch der alte Backend-Endpunkt zum registrieren von neuen Bürgern aufgerufen. stattdessen müssen hier die aktuellen Bürgerinfos abgerufen werden und im Formular dargestellt werden, dann zur Aktualiserung der Email, fehlt im Backend auch noch entsprechende Endpunkte die das Update des Voters erlauben. (Sandra)
-- [ ] Stimme abgegebn
+- [x] Stimme abgegebn
   Der Enpunkt POST /api/vote ist im Backend angelegt. Das Frontend muss nun noch diesen Aufrufen wenn auf der Abstimmungsseite eine Option submitted wird. (Nakato)
 - Damit obige Frontend-Funktionalitäten funktionieren, muss das Frontend auch noch den aktuellen eingeloggten User kennen. Das heißt irgendein Prototypischer Prozess (Siehe Backend-ToDo) muss beim Starten der Evote-Anwendung einen Beispiel-User erstellen und speichern, sodass das Frontend dann die Profil-Aktulisierungs und Stimmabgeben Features aus der Perspektive diesen Nutzers durchführen kann.
 
