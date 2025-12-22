@@ -36,7 +36,7 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 -----
 ### [Zwischenstand/Feedback](https://github.com/MSE25Team1/eVote/wiki/Zwischenstand-%E2%80%90-Arbeit-mit-dem-Feedback)
 -----
-### [6. Projektweiterentwicklung & AOP](https://github.com/MSE25Team1/eVote/wiki/6:-Projektweiterentwicklung-und-Aspect-Oriented-Programming-(AOP))
+### [6. Projektweiterentwicklung & AOP](https://github.com/MSE25Team1/eVote/wiki/6.-Projektweiterentwicklung-und-Aspect-Oriented-Programming)
 ### [7.  Funktionale Programmierkonzepte](https://github.com/MSE25Team1/eVote/wiki/7.-Funktionale-Programmierkonzepte-in-der-Projektentwicklung)
 
 
