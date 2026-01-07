@@ -16,9 +16,9 @@
 **Für die Endabgabe empfohlen:**
 - [x] Konsolidierung der Projektstruktur
    - Projektstruktur wurde angepasst sodass auch Frontend nun in src liegt (auf der gleichen Ebene wie Backend)
-- [ ] Vervollständigung der Frontend-Integration für Ihre Bounded Contexts
-- [ ] Klarstellung des Implementierungsstatus für alle Domain Events
-- [ ] Dokumentation der Entscheidung für InMemory-Repositories
-- [ ] Gleichmäßige Vorbereitung aller Teammitglieder auf die Frage-Antwort-Runde
+- [x] Vervollständigung der Frontend-Integration für Ihre Bounded Contexts
+- [x] Klarstellung des Implementierungsstatus für alle Domain Events
+- [x] Dokumentation der Entscheidung für InMemory-Repositories
+- [wip] Gleichmäßige Vorbereitung aller Teammitglieder auf die Frage-Antwort-Runde
 
-- [ ] Haupt Readme.md des Repos anpassen, sodass es das Projekt kurz vorstellt, anstatt das Handout zu enthalten
+- [x] Haupt Readme.md des Repos anpassen, sodass es das Projekt kurz vorstellt, anstatt das Handout zu enthalten
