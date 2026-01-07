@@ -19,6 +19,6 @@
 - [x] Vervollständigung der Frontend-Integration für Ihre Bounded Contexts
 - [x] Klarstellung des Implementierungsstatus für alle Domain Events
 - [x] Dokumentation der Entscheidung für InMemory-Repositories
-- [wip] Gleichmäßige Vorbereitung aller Teammitglieder auf die Frage-Antwort-Runde
+- [] (wip) Gleichmäßige Vorbereitung aller Teammitglieder auf die Frage-Antwort-Runde
 
 - [x] Haupt Readme.md des Repos anpassen, sodass es das Projekt kurz vorstellt, anstatt das Handout zu enthalten
