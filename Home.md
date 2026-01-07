@@ -33,11 +33,10 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 ### [3. UML-&-OOD(DDD)](https://github.com/MSE25Team1/eVote/wiki/3.-UML-&-OOD(DDD))
 ### [4. TDD und LLM‐gestütztes Entwickeln](https://github.com/MSE25Team1/eVote/wiki/4.-Test%E2%80%90Driven-Design-(TDD)-und-LLM%E2%80%90gest%C3%BCtztes-Entwickeln)
 ### [5. MET & Frontend](https://github.com/MSE25Team1/eVote/wiki/5.-MET-&-Frontend)
------
-### [Zwischenstand/Feedback](https://github.com/MSE25Team1/eVote/wiki/Zwischenstand-%E2%80%90-Arbeit-mit-dem-Feedback)
------
 ### [6. Projektweiterentwicklung & AOP](https://github.com/MSE25Team1/eVote/wiki/6.-Projektweiterentwicklung-und-Aspect-Oriented-Programming)
 ### [7.  Funktionale Programmierkonzepte](https://github.com/MSE25Team1/eVote/wiki/7.-Funktionale-Programmierkonzepte-in-der-Projektentwicklung)
-
+-----
+### [Zwischenstand/Feedback](https://github.com/MSE25Team1/eVote/wiki/Zwischenstand-%E2%80%90-Arbeit-mit-dem-Feedback)
+### [Lexikon mit Projektrelevanten Begriffen](https://github.com/MSE25Team1/eVote/wiki/Lexikon-%E2%80%90-Projektrelevante-Begriffe-aus-Softwareentwicklung)
 
 
