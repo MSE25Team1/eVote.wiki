@@ -1,17 +1,14 @@
+
 ## A
---
 - **Adapter**: Baustein, der Schnittstellen anpasst (z. B. zwischen Domain und Infrastruktur).
 - **Aggregate**: Zusammengehörige Domänenobjekte, die als konsistente Einheit behandelt werden.
 - **Aggregate Root**: Zentrale Entität eines Aggregats; Außenwelt interagiert nur über diese Root.
 - **Anti-Corruption Layer (ACL)**: Schutzschicht zwischen Bounded Contexts, um Domänenmodelle sauber zu halten.
-- **API**: Programmierschnittstelle, häufig als REST-API über HTTP.
 - **Application Layer**: Schicht für Use-Cases und Orchestrierung zwischen Domain-Objekten.
 - **Application Service**: Service in der Application-Schicht, der Use-Cases koordiniert.
 - **Assembler**: Klasse zur Umwandlung zwischen Domain-Objekten und DTOs.
 - **Aspect**: AOP-Baustein für Querschnittsthemen (z. B. Logging).
 - **Aspect-Oriented Programming (AOP)**: Technik zur Kapselung von Querschnittsthemen.
-- **Authentication**: Prüfung der Identität eines Benutzers.
-- **Authorization**: Prüfung von Berechtigungen eines Benutzers.
  
 ## B
 - **Bounded Context**: Abgegrenzter Fachkontext mit eigener Sprache und eigenen Modellen.
@@ -20,7 +17,6 @@
  
 ## C
 - **CI/CD**: Kontinuierliche Integration und Auslieferung (automatisierte Builds, Tests, Deployments).
-- **Clock Injection**: Übergabe einer Uhr, um zeitabhängige Logik testbar zu machen.
 - **Composite Validator**: Kombination mehrerer Validatoren zu einer Validierungskette.
 - **Configuration**: Zentrale Konfiguration von Anwendung und Infrastruktur.
 - **Controller**: REST-Adapter für HTTP-Endpunkte.
@@ -48,7 +44,6 @@
 - **GitHub Actions**: CI/CD-Plattform für automatisierte Workflows.
  
 ## I
-- **Idempotenz**: Mehrfachausführung liefert das gleiche Ergebnis.
 - **Immutability**: Unveränderlichkeit von Datenstrukturen.
 - **Infrastructure Layer**: Technische Schicht für Persistenz, REST, externe Systeme.
 - **InMemory Repository**: Repository-Implementierung, die Objekte nur im RAM speichert.
@@ -64,12 +59,10 @@
 - **Logger**: Komponente zur Ausgabe von Log-Einträgen.
  
 ## M
-- **Mapper**: Komponente zur Abbildung zwischen Datenstrukturen (z. B. Domain ↔ DTO).
 - **Mock**: Test-Dummy zur Simulation von Abhängigkeiten.
 - **Model**: Fachliche Repräsentation von Daten und Regeln im Code.
  
 ## O
-- **OID (Object Identifier)**: Technische oder fachliche Kennung eines Objekts.
 - **OOD (Object-Oriented Design)**: Gestaltung von Software nach objektorientierten Prinzipien.
  
 ## P
@@ -89,12 +82,10 @@
 - **Service (Application Service)**: Koordiniert Use-Cases und ruft Domain-Logik auf.
 - **Singleton Source of Truth**: Prinzip, dass eine Instanz die verlässliche Datenquelle ist.
 - **Spring Boot**: Framework für Java-Webanwendungen und Dependency Injection.
-- **Stub**: Vereinfachter Test-Dummy mit festen Rückgaben.
  
 ## T
 - **TDD (Test-Driven Development)**: Tests beschreiben zuerst die Anforderungen.
 - **Test Coverage**: Anteil des Codes, der von Tests ausgeführt wird.
-- **Transaction**: Einheit aus mehreren Operationen mit konsistentem Ergebnis.
  
 ## U
 - **UML (Unified Modeling Language)**: Standard zur Modellierung von Softwarestrukturen.
