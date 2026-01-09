@@ -10,7 +10,7 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 
 ### Backend
 
-- Java 17 – stabile LTS-Version 
+- Java 25 – stabile LTS-Version 
 - Spring Boot – Webserver, REST-API und Dependency Injection
 - Maven – Build, Tests und Reports 
 - JUnit 5 & Mockito – Unit-Tests 
