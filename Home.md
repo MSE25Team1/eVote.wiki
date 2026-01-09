@@ -23,7 +23,6 @@ Das Projekt eVote entwickelt eine sichere Plattform zur Durchführung digitaler 
 - HTML, CSS, JavaScript – ohne Framework 
 - Bootstrap 5 – Layout und Basis-Styling 
 - Node.js mit Express – lokaler Dev-Server 
-- Mock-Login – keine echte Authentifizierung
 
 ## Gliederung der Übungen
 
