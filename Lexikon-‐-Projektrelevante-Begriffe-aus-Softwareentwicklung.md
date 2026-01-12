@@ -1,4 +1,4 @@
-# A
+## A
 
 - **Adapter**: Baustein, der zwei Teile verbindet, die nicht direkt zusammenpassen (z. B. Domain und Infrastruktur).
 - **AAA-Pattern (Arrange, Act, Assert)**: Teststruktur mit drei Schritten: vorbereiten, ausführen, prüfen
